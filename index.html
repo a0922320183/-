@@ -73,7 +73,7 @@
       color: var(--text);
       font-size: 16px;
       line-height: 1.5;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
     header {
@@ -157,6 +157,34 @@
       border: 2px solid var(--border);
       border-radius: 10px;
       outline: none;
+    }
+
+    .row-2 > * {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    input[type="date"],
+    input[type="month"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 8px;
+      font-size: 0.95rem;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    @media (max-width: 420px) {
+      .nav-btn {
+        font-size: 0.75rem;
+        padding: 8px 2px;
+      }
+      input[type="date"],
+      input[type="month"] {
+        font-size: 0.88rem;
+        padding: 10px 6px;
+      }
     }
 
     input:focus, select:focus, textarea:focus {
@@ -515,7 +543,7 @@
       background-color: var(--surface);
       border-top: 2px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
@@ -592,7 +620,15 @@
         </div>
 
         <div class="form-group">
-          <label>出工工數（人／工）</label>
+          <label>計價方式</label>
+          <div class="mode-switch" id="calcModeSwitch">
+            <button type="button" class="mode-btn active" data-mode="gong" onclick="setCalcMode('gong')">👷 點工（人／工）</button>
+            <button type="button" class="mode-btn" data-mode="sqm" onclick="setCalcMode('sqm')">📐 泥做平方（m²）</button>
+          </div>
+        </div>
+
+        <div id="gongInputsWrap">
+        <div class="form-group">
           <div class="gong-grid" id="gongButtons">
             <button type="button" class="gong-btn selected" data-val="1">1工</button>
             <button type="button" class="gong-btn" data-val="2">2工</button>
@@ -603,6 +639,20 @@
           </div>
           <div id="customGongWrap" style="display:none; margin-top:8px;">
             <input type="number" id="customGong" step="0.5" min="0" placeholder="輸入工數（如 0.5、1.5、6）" />
+          </div>
+        </div>
+        </div>
+
+        <div id="sqmInputsWrap" style="display:none;">
+          <div class="row-2">
+            <div class="form-group">
+              <label for="recAreaSqm">平方數（m²）</label>
+              <input type="number" id="recAreaSqm" step="0.1" min="0" placeholder="例：25.5" />
+            </div>
+            <div class="form-group">
+              <label for="recAreaRate">每平方單價（元/m²）</label>
+              <input type="number" id="recAreaRate" step="50" min="0" value="1200" placeholder="例：1200" />
+            </div>
           </div>
         </div>
 
@@ -833,6 +883,142 @@
         </div>
       </div>
     </section>
+    <!-- TAB 5: 方數計算（拆除廢棄物方＋打石下方＋案場文字匯出） -->
+    <section id="view-calc" class="view">
+      <div class="card">
+        <label>案場與日期（共用案場清單）</label>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="wasteDate">日期</label>
+            <input type="date" id="wasteDate" />
+          </div>
+          <div class="form-group">
+            <label for="wasteSite">案場名稱</label>
+            <input type="text" id="wasteSite" list="siteList" placeholder="例：永華路打除" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="wasteNote">備註（選填）</label>
+          <input type="text" id="wasteNote" placeholder="例：二樓浴室打牆、清運前量測" />
+        </div>
+      </div>
+
+      <div class="card">
+        <label>🗑️ 拆除廢棄物「方」計算機</label>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="wasteType">廢棄物類別</label>
+            <select id="wasteType" onchange="syncWasteFactor(); calcWastePreview();">
+              <option value="wood">木作廢棄物</option>
+              <option value="general">一般裝潢拆除</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wasteFactor">膨脹係數（實方→鬆方）</label>
+            <input type="number" id="wasteFactor" step="0.05" min="0.1" value="1.6" oninput="calcWastePreview()" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="wasteLoadFactor">裝車／安全係數（叫車）</label>
+            <input type="number" id="wasteLoadFactor" step="0.05" min="0.1" value="1.3" oninput="calcWastePreview()" />
+          </div>
+          <div class="form-group">
+            <label for="wasteOverride">實收／覆蓋方數（選填）</label>
+            <input type="number" id="wasteOverride" step="0.1" min="0" placeholder="留空用公式" oninput="calcWastePreview()" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="wasteL">長 (m)</label>
+            <input type="number" id="wasteL" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
+          </div>
+          <div class="form-group">
+            <label for="wasteW">寬 (m)</label>
+            <input type="number" id="wasteW" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="wasteH">高／堆高 (m)</label>
+          <input type="number" id="wasteH" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
+        </div>
+        <div class="subtotal-box">
+          <span id="wasteFormula">鬆方 0.00 (×1.6) ｜ 叫車 ×1.3</span>
+          <span id="wasteResult">0.00 方</span>
+        </div>
+        <button class="btn-primary" onclick="addWasteEntry('waste')">加入廢棄物明細</button>
+      </div>
+
+      <div class="card">
+        <label>🔨 打石下來「方」計算機</label>
+        <div class="form-group">
+          <label for="chipTarget">部位／哪一道牆或地板</label>
+          <input type="text" id="chipTarget" list="chipTargetList" placeholder="例：二樓浴室地板、客廳隔間牆、陽台地坪" />
+          <datalist id="chipTargetList">
+            <option value="地板"></option>
+            <option value="地坪"></option>
+            <option value="隔間牆"></option>
+            <option value="浴室牆面"></option>
+            <option value="浴室地板"></option>
+            <option value="RC牆"></option>
+          </datalist>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="chipL">長 (m)</label>
+            <input type="number" id="chipL" step="0.1" min="0" placeholder="例：4.5" oninput="calcChipPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="chipW">寬／高 (m)</label>
+            <input type="number" id="chipW" step="0.1" min="0" placeholder="例：3.6" oninput="calcChipPreview()" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="chipDepthCm">厚度 (cm)</label>
+            <input type="number" id="chipDepthCm" step="0.5" min="0" placeholder="例：12" oninput="calcChipPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="chipAreaOut">換算面積 (m²)</label>
+            <input type="number" id="chipAreaOut" step="0.01" readonly placeholder="0.00" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label for="chipFactor">膨脹係數（預設 1.4）</label>
+            <input type="number" id="chipFactor" step="0.05" min="0.1" value="1.4" oninput="calcChipPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="chipLoadFactor">裝車／安全係數（預設 1.3）</label>
+            <input type="number" id="chipLoadFactor" step="0.05" min="0.1" value="1.3" oninput="calcChipPreview()" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="chipTrucks">車趟數（選填）</label>
+          <input type="number" id="chipTrucks" step="0.5" min="0" placeholder="例：3.5" />
+        </div>
+        <div class="subtotal-box">
+          <span id="chipFormula">面積 0.00 m² ｜ 鬆方 0.00 ｜ 叫車 ×1.3</span>
+          <span id="chipResult">0.00 方</span>
+        </div>
+        <button class="btn-primary" onclick="addWasteEntry('chip')">加入打石明細</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <label style="margin:0;">📋 已記錄方數明細</label>
+          <button type="button" class="chip" onclick="clearWasteEntries()">清空明細</button>
+        </div>
+        <div id="wasteEntryList"></div>
+      </div>
+
+      <div class="card">
+        <label>📤 匯出純文字紀錄</label>
+        <pre class="report-preview" id="wasteReportPreview"></pre>
+        <button class="btn-primary" onclick="copyWasteReport()">複製方數文字（貼到 LINE／記事本）</button>
+      </div>
+    </section>
+
   </main>
 
   <nav class="bottom-nav">
@@ -847,6 +1033,10 @@
     <button class="nav-btn" data-tab="export" onclick="switchTab('export')">
       <span>📤</span>
       <span>對帳匯出</span>
+    </button>
+    <button class="nav-btn" data-tab="calc" onclick="switchTab('calc')">
+      <span>📐</span>
+      <span>方數計算</span>
     </button>
     <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
       <span>⚙️</span>
@@ -869,6 +1059,7 @@
     let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let workers = JSON.parse(localStorage.getItem(WORKERS_KEY) || 'null') || DEFAULT_WORKERS.slice();
     let selectedGong = 1;
+    let calcMode = 'gong';
     let exportMode = 'client';
     let themes = ['light', 'dark', 'sun'];
     let currentThemeIdx = Math.max(0, themes.indexOf(localStorage.getItem(THEME_KEY) || 'light'));
@@ -906,6 +1097,43 @@
 
     function getGongValue(r) {
       return Number(r.gong !== undefined ? r.gong : (r.days || 0));
+    }
+
+    function setCalcMode(mode) {
+      calcMode = mode;
+      document.querySelectorAll('#calcModeSwitch .mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      document.getElementById('gongInputsWrap').style.display = mode === 'gong' ? 'block' : 'none';
+      document.getElementById('sqmInputsWrap').style.display = mode === 'sqm' ? 'block' : 'none';
+      const rateLabel = document.querySelector('label[for="recRate"]');
+      if (rateLabel) {
+        rateLabel.textContent = mode === 'sqm' ? '備用單工單價（元）' : '單工單價（元）';
+      }
+      updateSubtotalPreview();
+    }
+
+    function getAreaSqm(r) {
+      return Number(r.areaSqm || 0);
+    }
+
+    function getAreaRate(r) {
+      return Number(r.areaRate || 0);
+    }
+
+    function getCalcSubtotal(mode, gong, rate, sqm, areaRate, ot) {
+      if (mode === 'sqm') {
+        return Math.round(Number(sqm || 0) * Number(areaRate || 0) + Number(ot || 0));
+      }
+      return getSubtotal(gong, rate, ot);
+    }
+
+    function getCurrentFormSubtotal() {
+      const rate = Number(document.getElementById('recRate').value || 0);
+      const ot = Number(document.getElementById('recOt').value || 0);
+      const sqm = Number(document.getElementById('recAreaSqm').value || 0);
+      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
+      return getCalcSubtotal(calcMode, selectedGong, rate, sqm, areaRate, ot);
     }
 
     function getSubtotal(gong, rate, ot) {
@@ -964,7 +1192,7 @@
 
       const rate = Number(document.getElementById('recRate').value || 0);
       const ot = Number(document.getElementById('recOt').value || 0);
-      const clientTotal = getSubtotal(selectedGong, rate, ot);
+      const clientTotal = getCurrentFormSubtotal();
       const rawCost = document.getElementById('recWorkerCost').value.trim();
       const cost = rawCost !== '' && !isNaN(Number(rawCost)) ? Math.round(Number(rawCost)) : clientTotal;
       const rawPaid = document.getElementById('recWorkerPaidAmt').value.trim();
@@ -982,8 +1210,12 @@
     function updateSubtotalPreview() {
       const rate = Number(document.getElementById('recRate').value || 0);
       const ot = Number(document.getElementById('recOt').value || 0);
-      const total = getSubtotal(selectedGong, rate, ot);
-      let formula = `${selectedGong}工 × $${fmtNum(rate)}`;
+      const sqm = Number(document.getElementById('recAreaSqm').value || 0);
+      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
+      const total = getCalcSubtotal(calcMode, selectedGong, rate, sqm, areaRate, ot);
+      let formula = calcMode === 'sqm'
+        ? `${sqm} m² × $${fmtNum(areaRate)}`
+        : `${selectedGong}工 × $${fmtNum(rate)}`;
       if (ot > 0) formula += ` + 加班 $${fmtNum(ot)}`;
       document.getElementById('subtotalFormula').textContent = formula;
       document.getElementById('subtotalDisplay').textContent = `$${fmtNum(total)}`;
@@ -1097,7 +1329,9 @@
       const invoiceNo = invoiceStatus === 'issued' ? document.getElementById('recInvoiceNo').value.trim().toUpperCase() : '';
       const clientClaimed = document.getElementById('recClientClaimed').checked;
 
-      const total = getSubtotal(selectedGong, rate, ot);
+      const areaSqm = Number(document.getElementById('recAreaSqm').value || 0);
+      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
+      const total = getCalcSubtotal(calcMode, selectedGong, rate, areaSqm, areaRate, ot);
       const rawCost = document.getElementById('recWorkerCost').value.trim();
       const workerCost = rawCost !== '' && !isNaN(Number(rawCost)) ? Math.round(Number(rawCost)) : null;
       const effCost = workerCost !== null ? workerCost : total;
@@ -1110,14 +1344,25 @@
         showToast('請填寫日期、案場與工種');
         return;
       }
-      if (selectedGong <= 0) {
+      if (calcMode === 'sqm') {
+        if (areaSqm <= 0 || areaRate <= 0) {
+          showToast('平方計價需輸入大於 0 的平方數與單價');
+          return;
+        }
+      } else if (selectedGong <= 0) {
         showToast('工數必須大於 0');
         return;
       }
 
       const rec = {
         id: editId || String(Date.now()),
-        date, site, worker, gong: selectedGong, rate, ot, note,
+        date, site, worker,
+        calcMode,
+        gong: calcMode === 'sqm' ? 0 : selectedGong,
+        rate,
+        areaSqm: calcMode === 'sqm' ? areaSqm : 0,
+        areaRate: calcMode === 'sqm' ? areaRate : 0,
+        ot, note,
         company, taxId, invoiceStatus, invoiceNo,
         workerCost, workerPaidAmt, workerPaid, clientClaimed, total
       };
@@ -1144,6 +1389,9 @@
       document.getElementById('recDate').value = getTodayStr();
       document.getElementById('recOt').value = '0';
       document.getElementById('recNote').value = '';
+      document.getElementById('recAreaSqm').value = '';
+      document.getElementById('recAreaRate').value = '1200';
+      setCalcMode('gong');
       document.getElementById('recCompany').value = '';
       document.getElementById('recTaxId').value = '';
       document.getElementById('recInvoiceStatus').value = 'unissued';
@@ -1191,8 +1439,12 @@
         document.getElementById('foldBilling').open = true;
       }
 
+      const mode = r.calcMode || (getAreaSqm(r) > 0 ? 'sqm' : 'gong');
+      document.getElementById('recAreaSqm').value = getAreaSqm(r) || '';
+      document.getElementById('recAreaRate').value = getAreaRate(r) || 1200;
+      setCalcMode(mode);
       const g = getGongValue(r);
-      selectedGong = g;
+      selectedGong = g || 1;
       const preset = ['1', '2', '3', '4', '5'].includes(String(g));
       document.querySelectorAll('.gong-btn').forEach(b => {
         b.classList.toggle('selected', preset ? b.dataset.val === String(g) : b.dataset.val === 'custom');
@@ -1279,16 +1531,22 @@
       let totalMoney = 0;
       const byWorker = {};
 
+      let totalSqm = 0;
       filtered.forEach(r => {
         const g = getGongValue(r);
+        const sqm = getAreaSqm(r);
         totalGong += g;
+        totalSqm += sqm;
         totalMoney += Number(r.total || 0);
-        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, money: 0 };
+        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, sqm: 0, money: 0 };
         byWorker[r.worker].gong += g;
+        byWorker[r.worker].sqm += sqm;
         byWorker[r.worker].money += Number(r.total || 0);
       });
 
-      document.getElementById('statTotalGong').textContent = `${totalGong} 工`;
+      document.getElementById('statTotalGong').textContent = totalSqm > 0
+        ? `${totalGong} 工 / ${Number(totalSqm.toFixed(2))} m²`
+        : `${totalGong} 工`;
       document.getElementById('statTotalMoney').textContent = `$${fmtNum(totalMoney)}`;
       const unpaidWorkerSum = filtered.reduce((acc, r) => acc + Math.max(0, getWorkerCost(r) - getWorkerPaidAmt(r)), 0);
       const unclaimedClientSum = filtered.filter(r => !r.clientClaimed).reduce((acc, r) => acc + Number(r.total || 0), 0);
@@ -1302,7 +1560,7 @@
         document.getElementById('workerBreakdownList').innerHTML = wKeys.map(k => `
           <div class="breakdown-row">
             <span>${k}</span>
-            <span>${byWorker[k].gong} 工 / $${fmtNum(byWorker[k].money)}</span>
+            <span>${byWorker[k].gong} 工${byWorker[k].sqm > 0 ? ` / ${Number(byWorker[k].sqm.toFixed(2))} m²` : ''} / $${fmtNum(byWorker[k].money)}</span>
           </div>
         `).join('');
       } else {
@@ -1317,6 +1575,11 @@
 
       listEl.innerHTML = filtered.map(r => {
         const g = getGongValue(r);
+        const sqm = getAreaSqm(r);
+        const isSqm = (r.calcMode === 'sqm') || (sqm > 0 && g === 0);
+        const unitText = isSqm
+          ? `${sqm} m² × $${fmtNum(getAreaRate(r) || r.rate)}`
+          : `${g}工 × $${fmtNum(r.rate)}`;
         const otText = r.ot > 0 ? ` + 加班 $${fmtNum(r.ot)}` : '';
         const st = getWorkerStatus(r);
         const paid = getWorkerPaidAmt(r);
@@ -1326,7 +1589,7 @@
             <div class="record-top">
               <div>
                 <div class="record-site">${r.site}</div>
-                <div class="record-meta">${r.date} ｜ ${r.worker} ｜ ${g}工 × $${fmtNum(r.rate)}${otText}</div>
+                <div class="record-meta">${r.date} ｜ ${r.worker} ｜ ${unitText}${otText}</div>
               </div>
               <div class="record-amount">$${fmtNum(r.total)}</div>
             </div>
@@ -1395,27 +1658,35 @@
       if (firstComp) lines.push(`對方公司：${firstComp.company}${firstComp.taxId ? `（統編：${firstComp.taxId}）` : ''}`);
       lines.push('--------------------');
 
-      let totalGong = 0, totalMoney = 0, taxableMoney = 0;
+      let totalGong = 0, totalSqm = 0, totalMoney = 0, taxableMoney = 0;
       const byWorker = {};
       filtered.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
         const g = getGongValue(r);
+        const sqm = getAreaSqm(r);
+        const isSqm = (r.calcMode === 'sqm') || (sqm > 0 && g === 0);
         const amt = Number(r.total || 0);
         totalGong += g;
+        totalSqm += sqm;
         totalMoney += amt;
         if ((r.invoiceStatus || 'unissued') !== 'exempt') taxableMoney += amt;
-        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, money: 0 };
+        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, sqm: 0, money: 0 };
         byWorker[r.worker].gong += g;
+        byWorker[r.worker].sqm += sqm;
         byWorker[r.worker].money += amt;
         const otStr = r.ot > 0 ? ` 加班:$${fmtNum(r.ot)}` : '';
         const invStr = r.invoiceStatus === 'exempt' ? ' [免開票]' : (r.invoiceNo ? ` [發票:${r.invoiceNo}]` : '');
         const noteStr = r.note ? ` (${r.note})` : '';
-        lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} 單價:$${fmtNum(r.rate)} / ${g}工${otStr} 共$${fmtNum(amt)}${invStr}${noteStr}`);
+        const qtyStr = isSqm ? `單價:$${fmtNum(getAreaRate(r) || r.rate)}/m² / ${sqm} m²` : `單價:$${fmtNum(r.rate)} / ${g}工`;
+        lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} ${qtyStr}${otStr} 共$${fmtNum(amt)}${invStr}${noteStr}`);
       });
       lines.push('--------------------');
       lines.push('【各工種合計】');
-      Object.keys(byWorker).forEach(k => lines.push(`${k}：${byWorker[k].gong}工 / $${fmtNum(byWorker[k].money)}`));
+      Object.keys(byWorker).forEach(k => {
+        const sqmPart = byWorker[k].sqm > 0 ? ` / ${Number(byWorker[k].sqm.toFixed(2))} m²` : '';
+        lines.push(`${k}：${byWorker[k].gong}工${sqmPart} / $${fmtNum(byWorker[k].money)}`);
+      });
       lines.push('--------------------');
-      lines.push(`總工數：${totalGong}工`);
+      lines.push(totalSqm > 0 ? `總工數：${totalGong}工（另計面積：${Number(totalSqm.toFixed(2))} m²）` : `總工數：${totalGong}工`);
       if (document.getElementById('includeTaxChk').checked) {
         const tax = Math.round(taxableMoney * 0.05);
         lines.push(`小計（未稅）：$${fmtNum(totalMoney)}`);
@@ -1449,14 +1720,15 @@
     function exportCSV() {
       const filtered = getFilteredRecords();
       if (filtered.length === 0) { showToast('沒有可匯出的資料'); return; }
-      const header = ['日期', '案場', '對方公司', '統一編號', '人員／工種', '工數', '單價', '加班費', '業主小計', '員工應領', '員工已付', '待付尾款', '預估利潤', '員工狀態', '業主已請款', '發票狀態', '發票號碼', '備註'];
+      const header = ['日期', '案場', '對方公司', '統一編號', '人員／工種', '計價方式', '工數', '單價', '平方數(m²)', '平方單價', '加班費', '業主小計', '員工應領', '員工已付', '待付尾款', '預估利潤', '員工狀態', '業主已請款', '發票狀態', '發票號碼', '備註'];
       const rows = filtered.map(r => [
         r.date,
         `"${(r.site || '').replace(/"/g, '""')}"`,
         `"${(r.company || '').replace(/"/g, '""')}"`,
         r.taxId || '',
         `"${(r.worker || '').replace(/"/g, '""')}"`,
-        getGongValue(r), r.rate, r.ot || 0, r.total,
+        (r.calcMode === 'sqm' || (getAreaSqm(r) > 0 && getGongValue(r) === 0)) ? '平方' : '點工',
+        getGongValue(r), r.rate, getAreaSqm(r), getAreaRate(r), r.ot || 0, r.total,
         getWorkerCost(r), getWorkerPaidAmt(r),
         Math.max(0, getWorkerCost(r) - getWorkerPaidAmt(r)),
         Number(r.total || 0) - getWorkerCost(r),
@@ -1497,6 +1769,178 @@
       URL.revokeObjectURL(url);
     }
 
+    const WASTE_KEY = 'eng_attendance_waste_v1';
+    let wasteEntries = JSON.parse(localStorage.getItem(WASTE_KEY) || '[]');
+
+    function syncWasteFactor() {
+      const t = document.getElementById('wasteType').value;
+      const f = document.getElementById('wasteFactor');
+      const lf = document.getElementById('wasteLoadFactor');
+      if (t === 'wood') { f.value = '1.6'; lf.value = '1.3'; }
+      else { f.value = '1.2'; lf.value = '1.3'; }
+    }
+
+    function calcWastePreview() {
+      const l = Number(document.getElementById('wasteL').value || 0);
+      const w = Number(document.getElementById('wasteW').value || 0);
+      const h = Number(document.getElementById('wasteH').value || 0);
+      const factor = Number(document.getElementById('wasteFactor').value || 1);
+      const loadFactor = Number(document.getElementById('wasteLoadFactor').value || 1);
+      const overrideVal = document.getElementById('wasteOverride').value.trim();
+      const base = l * w * h;
+      const loose = base * factor;
+      const haul = overrideVal !== '' && !isNaN(Number(overrideVal)) ? Number(overrideVal) : loose * loadFactor;
+      const effLoose = overrideVal !== '' && !isNaN(Number(overrideVal)) ? haul : loose;
+      document.getElementById('wasteFormula').textContent = overrideVal !== ''
+        ? `實收覆蓋`
+        : `鬆方 ${loose.toFixed(2)} (×${factor}) ｜ 叫車 ×${loadFactor}`;
+      document.getElementById('wasteResult').textContent = `${haul.toFixed(2)} 方`;
+      return { base, loose: effLoose, haul, factor, loadFactor, isOverride: overrideVal !== '' };
+    }
+
+    let chipMode = 'area';
+
+    function setChipMode(mode) {
+      chipMode = mode;
+      document.querySelectorAll('#chipModeSwitch .mode-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      document.getElementById('chipAreaWrap').style.display = mode === 'area' ? 'block' : 'none';
+      document.getElementById('chipLwhWrap').style.display = mode === 'lwh' ? 'block' : 'none';
+      calcChipPreview();
+    }
+
+    function calcChipPreview() {
+      const l = Number(document.getElementById('chipL').value || 0);
+      const w = Number(document.getElementById('chipW').value || 0);
+      const area = l * w;
+      const depthCm = Number(document.getElementById('chipDepthCm').value || 0);
+      const factor = Number(document.getElementById('chipFactor').value || 1);
+      const loadFactor = Number(document.getElementById('chipLoadFactor').value || 1);
+      const base = area * (depthCm / 100);
+      const loose = base * factor;
+      const haul = loose * loadFactor;
+      const areaEl = document.getElementById('chipAreaOut');
+      if (areaEl) areaEl.value = area > 0 ? area.toFixed(2) : '';
+      document.getElementById('chipFormula').textContent = `面積 ${area.toFixed(2)} m² ｜ 鬆方 ${loose.toFixed(2)} (×${factor}) ｜ 叫車 ×${loadFactor}`;
+      document.getElementById('chipResult').textContent = `${haul.toFixed(2)} 方`;
+      return { l, w, area, base, loose, haul, factor, loadFactor };
+    }
+
+    function addWasteEntry(kind) {
+      const site = document.getElementById('wasteSite').value.trim() || '未命名案場';
+      const date = document.getElementById('wasteDate').value || getTodayStr();
+      const note = document.getElementById('wasteNote').value.trim();
+      let item;
+
+      if (kind === 'waste') {
+        const typeKey = document.getElementById('wasteType').value;
+        const typeLabel = typeKey === 'wood' ? '木作廢棄物' : '一般裝潢拆除';
+        const res = calcWastePreview();
+        if (res.haul <= 0) { showToast('請輸入大於 0 的尺寸或方數'); return; }
+        const l = Number(document.getElementById('wasteL').value || 0);
+        const w = Number(document.getElementById('wasteW').value || 0);
+        const h = Number(document.getElementById('wasteH').value || 0);
+        item = {
+          id: String(Date.now()),
+          kind: 'waste',
+          date, site, note,
+          category: typeLabel,
+          loose: Number(res.loose.toFixed(2)),
+          volume: Number(res.haul.toFixed(2)),
+          detail: res.isOverride
+            ? `實收覆蓋 ${res.haul.toFixed(2)} 方`
+            : `${l}×${w}×${h}m，膨脹×${res.factor}＝鬆方${res.loose.toFixed(2)}，裝車×${res.loadFactor}`
+        };
+      } else {
+        const res = calcChipPreview();
+        if (res.haul <= 0) { showToast('請輸入長、寬與厚度'); return; }
+        const target = (document.getElementById('chipTarget').value || '').trim();
+        const depthCm = Number(document.getElementById('chipDepthCm').value || 0);
+        const trucks = document.getElementById('chipTrucks').value.trim();
+        const catLabel = target ? `打石・${target}` : '打石下來';
+        item = {
+          id: String(Date.now()),
+          kind: 'chip',
+          date, site, note,
+          category: catLabel,
+          loose: Number(res.loose.toFixed(2)),
+          volume: Number(res.haul.toFixed(2)),
+          detail: `${res.l}×${res.w}m（${res.area.toFixed(2)}m²）×${depthCm}cm，膨脹×${res.factor}＝鬆方${res.loose.toFixed(2)}，裝車×${res.loadFactor}` + (trucks ? ` / 約${trucks}車` : '')
+        };
+      }
+
+      wasteEntries.unshift(item);
+      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
+      renderWasteUI();
+      showToast('已加入方數明細');
+    }
+
+    function removeWasteEntry(id) {
+      wasteEntries = wasteEntries.filter(x => x.id !== id);
+      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
+      renderWasteUI();
+    }
+
+    function clearWasteEntries() {
+      if (!wasteEntries.length) return;
+      if (!confirm('確定清空所有方數明細？')) return;
+      wasteEntries = [];
+      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
+      renderWasteUI();
+    }
+
+    function buildWasteReportText() {
+      if (!wasteEntries.length) return '尚無廢棄物或打石方數紀錄。';
+      const siteFilter = document.getElementById('wasteSite').value.trim();
+      const list = siteFilter ? wasteEntries.filter(e => e.site === siteFilter) : wasteEntries;
+      const target = list.length ? list : wasteEntries;
+      const siteTitle = siteFilter && list.length ? siteFilter : '全部案場';
+      const dateTitle = document.getElementById('wasteDate').value || getTodayStr();
+      const lines = ['【拆除廢棄物／打石方數紀錄】', `案場：${siteTitle}`, `日期：${dateTitle}`, '--------------------'];
+      const byCat = {};
+      let sumLoose = 0;
+      let sumAll = 0;
+      target.forEach((e, idx) => {
+        const haul = Number(e.volume || 0);
+        const loose = Number(e.loose !== undefined ? e.loose : haul);
+        sumLoose += loose;
+        sumAll += haul;
+        byCat[e.category] = (byCat[e.category] || 0) + haul;
+        lines.push(`${idx + 1}. ${e.category}：鬆方 ${loose.toFixed(2)} / 叫車 ${haul.toFixed(2)} 方（${e.site}，${e.detail}）${e.note ? ` [${e.note}]` : ''}`);
+      });
+      lines.push('--------------------');
+      lines.push(`合計鬆方：${sumLoose.toFixed(2)} 方`);
+      lines.push(`合計叫車方數：${sumAll.toFixed(2)} 方`);
+      Object.keys(byCat).forEach(k => lines.push(`- ${k}：${byCat[k].toFixed(2)} 方`));
+      return lines.join('\n');
+    }
+
+    function renderWasteUI() {
+      const listEl = document.getElementById('wasteEntryList');
+      if (!wasteEntries.length) {
+        listEl.innerHTML = `<div style="color:var(--text-muted); font-weight:700;">尚未加入任何方數明細</div>`;
+      } else {
+        listEl.innerHTML = wasteEntries.map(e => `
+          <div class="worker-row">
+            <div>
+              <div><strong>${e.site}</strong> · ${e.category} — 鬆方 ${Number(e.loose !== undefined ? e.loose : e.volume).toFixed(2)} / <span style="color:var(--primary); font-weight:900;">叫車 ${Number(e.volume).toFixed(2)} 方</span></div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">${e.date}｜${e.detail}${e.note ? `｜${e.note}` : ''}</div>
+            </div>
+            <button class="btn-danger" onclick="removeWasteEntry('${e.id}')">刪除</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('wasteReportPreview').textContent = buildWasteReportText();
+    }
+
+    function copyWasteReport() {
+      const txt = buildWasteReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('已複製方數文字'));
+      }
+    }
+
     function switchTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${tab}`).classList.add('active');
@@ -1504,6 +1948,7 @@
       if (tab === 'list') renderList();
       if (tab === 'export') renderReport();
       if (tab === 'settings') refreshSuggestions();
+      if (tab === 'calc') { refreshSuggestions(); renderWasteUI(); }
     }
 
     (function setupManifest() {
@@ -1520,7 +1965,7 @@
 
     applyTheme();
     document.getElementById('recDate').value = getTodayStr();
-    ['recRate', 'recOt', 'recWorkerCost', 'recWorkerPaidAmt'].forEach(id => {
+    ['recRate', 'recOt', 'recAreaSqm', 'recAreaRate', 'recWorkerCost', 'recWorkerPaidAmt'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateSubtotalPreview);
     });
     ['recCompany', 'recInvoiceNo'].forEach(id => {
@@ -1532,7 +1977,7 @@
     document.getElementById('recWorkerFullPaid').addEventListener('change', () => {
       if (document.getElementById('recWorkerFullPaid').checked) {
         const rawCost = document.getElementById('recWorkerCost').value.trim();
-        const total = getSubtotal(selectedGong, Number(document.getElementById('recRate').value || 0), Number(document.getElementById('recOt').value || 0));
+        const total = getCurrentFormSubtotal();
         const cost = rawCost !== '' ? Math.round(Number(rawCost)) : total;
         document.getElementById('recWorkerPaidAmt').value = cost > 0 ? cost : '';
       } else {
@@ -1545,6 +1990,10 @@
     updateSubtotalPreview();
     renderList();
     renderReport();
+    document.getElementById('wasteDate').value = getTodayStr();
+    calcWastePreview();
+    calcChipPreview();
+    renderWasteUI();
   </script>
 </body>
 </html>

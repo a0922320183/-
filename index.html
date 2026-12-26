@@ -73,7 +73,7 @@
       color: var(--text);
       font-size: 16px;
       line-height: 1.5;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
     }
 
     header {
@@ -175,8 +175,8 @@
       color: var(--text);
       border: 2px solid var(--border);
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
+      padding: 9px 13px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
@@ -195,7 +195,7 @@
     }
 
     .gong-btn {
-      padding: 14px 8px;
+      padding: 13px 8px;
       font-size: 1.05rem;
       font-weight: 800;
       border: 2px solid var(--border);
@@ -276,6 +276,62 @@
       cursor: pointer;
     }
 
+    /* 折疊區塊（預設收合，維持舊版順暢度） */
+    details.fold-card {
+      background-color: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    details.fold-card > summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.96rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    details.fold-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.fold-card[open] > summary {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .fold-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+
+    .check-pill input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -288,27 +344,27 @@
       color: var(--accent-text);
       border: 2px solid var(--primary);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       text-align: center;
     }
 
-    .stat-card-muted {
+    .stat-card-sub {
       background-color: var(--surface);
       color: var(--text);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 10px;
       text-align: center;
     }
 
     .stat-label {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .stat-val {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
     }
 
@@ -316,7 +372,7 @@
       background-color: var(--surface);
       border: 2px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px 14px;
       margin-bottom: 10px;
     }
 
@@ -324,33 +380,69 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .record-site {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 800;
     }
 
     .record-amount {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 900;
       color: var(--primary);
     }
 
     .record-meta {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pill.ok {
+      background-color: #d1fae5;
+      color: #065f46;
+      border-color: #10b981;
+    }
+
+    .pill.warn {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .pill.bad {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
     }
 
     .record-note {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       background-color: var(--bg);
-      padding: 8px 10px;
+      padding: 7px 10px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border: 1px solid var(--border);
     }
 
@@ -360,18 +452,12 @@
       justify-content: flex-end;
     }
 
-    .summary-breakdown {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 2px dashed var(--border);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
     .breakdown-row {
       display: flex;
       justify-content: space-between;
       padding: 4px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
     }
 
     pre.report-preview {
@@ -380,12 +466,44 @@
       border-radius: 10px;
       padding: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 360px;
+      max-height: 340px;
       overflow-y: auto;
       margin: 0 0 12px 0;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .worker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .bottom-nav {
@@ -397,22 +515,22 @@
       background-color: var(--surface);
       border-top: 2px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
     .nav-btn {
-      padding: 12px 6px;
+      padding: 10px 4px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .nav-btn.active {
@@ -439,118 +557,6 @@
     .toast.show {
       opacity: 1;
     }
-
-    .worker-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0 8px 0;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      border: 1.5px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text);
-    }
-
-    .badge-ok {
-      background-color: #d1fae5;
-      color: #065f46;
-      border-color: #10b981;
-    }
-
-    .badge-warn {
-      background-color: #fef3c7;
-      color: #92400e;
-      border-color: #f59e0b;
-    }
-
-    .badge-bad {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border-color: #ef4444;
-    }
-
-    .badge-btn {
-      cursor: pointer;
-    }
-
-    .section-box {
-      background-color: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-box-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .mode-btn {
-      padding: 11px 8px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .mode-btn.active {
-      background-color: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-    }
-
-    .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-bottom: 0;
-    }
-
-    .check-pill input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-    }
   </style>
 </head>
 <body>
@@ -562,7 +568,7 @@
   <div id="toast" class="toast">已儲存</div>
 
   <main>
-    <!-- TAB 1: 新增點工 -->
+    <!-- TAB 1: 新增點工（維持舊版順暢主流程，新欄位預設折疊） -->
     <section id="view-add" class="view active">
       <div class="card">
         <input type="hidden" id="editId" value="" />
@@ -602,7 +608,7 @@
 
         <div class="row-2">
           <div class="form-group">
-            <label for="recRate">單工單價（業主報價）</label>
+            <label for="recRate">單工單價（元）</label>
             <input type="number" id="recRate" step="100" min="0" value="2500" />
           </div>
           <div class="form-group">
@@ -611,24 +617,31 @@
           </div>
         </div>
 
-        <div class="section-box">
-          <div class="section-box-title">
-            <span>🏢 對方公司與發票資訊</span>
-          </div>
+        <div class="form-group">
+          <label for="recNote">工作內容備註</label>
+          <input type="text" id="recNote" placeholder="例如：二樓浴室打牆、清運、開槽" />
+        </div>
+
+        <!-- 折疊區 1：公司／統編／發票 -->
+        <details class="fold-card" id="foldInvoice">
+          <summary>
+            <span>🏢 對方公司與發票（選填）</span>
+            <span class="fold-hint" id="foldInvoiceSummary">未填</span>
+          </summary>
           <div class="row-2">
             <div class="form-group">
-              <label for="recCompany">對方公司名稱（營造／業主）</label>
+              <label for="recCompany">對方公司名稱</label>
               <input type="text" id="recCompany" placeholder="例：XX營造有限公司" />
             </div>
             <div class="form-group">
               <label for="recTaxId">統一編號（8碼）</label>
-              <input type="text" id="recTaxId" maxlength="8" inputmode="numeric" placeholder="例：12345678" />
+              <input type="text" id="recTaxId" maxlength="8" inputmode="numeric" placeholder="12345678" />
             </div>
           </div>
           <div class="row-2">
             <div class="form-group" style="margin-bottom:0;">
               <label for="recInvoiceStatus">發票狀態</label>
-              <select id="recInvoiceStatus" onchange="syncInvoiceUI()">
+              <select id="recInvoiceStatus" onchange="syncInvoiceUI(); updateFoldHints();">
                 <option value="unissued">未開票</option>
                 <option value="issued">已開票</option>
                 <option value="exempt">免開（不開發票）</option>
@@ -636,46 +649,41 @@
             </div>
             <div class="form-group" id="invoiceNoWrap" style="margin-bottom:0; display:none;">
               <label for="recInvoiceNo">發票號碼</label>
-              <input type="text" id="recInvoiceNo" placeholder="例：AB-12345678" />
+              <input type="text" id="recInvoiceNo" placeholder="AB-12345678" />
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="section-box">
-          <div class="section-box-title">
-            <span>💰 員工請款與利潤（內部用）</span>
-            <span id="profitPreview" class="badge badge-ok">預估利潤 $0</span>
-          </div>
+        <!-- 折疊區 2：員工請款與利潤 -->
+        <details class="fold-card" id="foldBilling">
+          <summary>
+            <span>💰 員工請款與利潤（內部）</span>
+            <span class="fold-hint" id="foldBillingSummary">同小計</span>
+          </summary>
           <div class="row-2">
             <div class="form-group">
-              <label for="recWorkerCost">員工應領總額（留空＝同小計）</label>
+              <label for="recWorkerCost">員工應領（留空＝同小計）</label>
               <input type="number" id="recWorkerCost" step="100" min="0" placeholder="例：60000" />
             </div>
             <div class="form-group">
-              <label for="recWorkerPaidAmt">累計已付員工金額</label>
+              <label for="recWorkerPaidAmt">累計已付員工</label>
               <input type="number" id="recWorkerPaidAmt" step="100" min="0" placeholder="例：50000" />
             </div>
           </div>
-          <div class="row-2" style="font-size:0.88rem; font-weight:700; color:var(--text-muted); margin-bottom:10px;">
-            <span id="workerBalancePreview">待付尾款：$0</span>
-            <span id="workerStatusPreview" style="text-align:right;">員工狀態：未請款</span>
-          </div>
-          <div class="row-2">
+          <div class="row-2" style="margin-bottom:8px;">
             <label class="check-pill">
               <input type="checkbox" id="recWorkerFullPaid" />
               <span>員工已全額付清</span>
             </label>
             <label class="check-pill">
               <input type="checkbox" id="recClientClaimed" />
-              <span>營造／業主已請款</span>
+              <span>業主已請款</span>
             </label>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="recNote">工作內容備註</label>
-          <input type="text" id="recNote" placeholder="例如：二樓浴室打牆、清運、開槽" />
-        </div>
+          <div style="font-size:0.88rem; font-weight:700; color:var(--text-muted);" id="profitHint">
+            預估利潤：$0 ｜ 待付尾款：$0
+          </div>
+        </details>
 
         <div class="subtotal-box">
           <span id="subtotalFormula">1工 × $2,500</span>
@@ -687,7 +695,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: 統計與清單 -->
+    <!-- TAB 2: 紀錄統計 -->
     <section id="view-list" class="view">
       <div class="card">
         <div class="row-2">
@@ -702,34 +710,40 @@
             </select>
           </div>
         </div>
-        <div class="row-2" style="margin-top:10px;">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="filterWorkerPaid">員工請款</label>
-            <select id="filterWorkerPaid">
-              <option value="ALL">全部狀態</option>
-              <option value="unpaid">未請款</option>
-              <option value="partial">部分請款</option>
-              <option value="paid">已請款</option>
+        <details class="fold-card" style="margin-top:10px; margin-bottom:0;">
+          <summary>
+            <span>進階請款／發票篩選</span>
+            <span class="fold-hint">點開篩選</span>
+          </summary>
+          <div class="row-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="filterWorkerPaid">員工請款</label>
+              <select id="filterWorkerPaid">
+                <option value="ALL">全部</option>
+                <option value="unpaid">未請款</option>
+                <option value="partial">部分請款</option>
+                <option value="paid">已請款</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="filterClientClaimed">業主請款</label>
+              <select id="filterClientClaimed">
+                <option value="ALL">全部</option>
+                <option value="unclaimed">未請款</option>
+                <option value="claimed">已請款</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+            <label for="filterInvoice">發票狀態</label>
+            <select id="filterInvoice">
+              <option value="ALL">全部</option>
+              <option value="unissued">未開票</option>
+              <option value="issued">已開票</option>
+              <option value="exempt">免開</option>
             </select>
           </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="filterClientClaimed">業主請款</label>
-            <select id="filterClientClaimed">
-              <option value="ALL">全部狀態</option>
-              <option value="unclaimed">未請款</option>
-              <option value="claimed">已請款</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
-          <label for="filterInvoice">發票狀態</label>
-          <select id="filterInvoice">
-            <option value="ALL">全部</option>
-            <option value="unissued">未開票</option>
-            <option value="issued">已開票</option>
-            <option value="exempt">免開（不開發票）</option>
-          </select>
-        </div>
+        </details>
         <div style="margin-top:8px; text-align:right;">
           <button type="button" class="chip" onclick="clearFilters()">清除篩選（顯示全部）</button>
         </div>
@@ -741,18 +755,18 @@
           <div class="stat-val" id="statTotalGong">0 工</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">業主總金額</div>
+          <div class="stat-label">總金額</div>
           <div class="stat-val" id="statTotalMoney">$0</div>
         </div>
       </div>
-      <div class="stats-grid" style="margin-bottom:14px;">
-        <div class="stat-card-muted">
+      <div class="stats-grid">
+        <div class="stat-card-sub">
           <div class="stat-label">待付員工尾款</div>
-          <div class="stat-val" style="font-size:1.2rem; color:var(--danger);" id="statUnpaidWorker">$0</div>
+          <div class="stat-val" style="font-size:1.15rem; color:var(--danger);" id="statUnpaidWorker">$0</div>
         </div>
-        <div class="stat-card-muted">
+        <div class="stat-card-sub">
           <div class="stat-label">未向業主請款</div>
-          <div class="stat-val" style="font-size:1.2rem; color:var(--primary);" id="statUnclaimedClient">$0</div>
+          <div class="stat-val" style="font-size:1.15rem; color:var(--primary);" id="statUnclaimedClient">$0</div>
         </div>
       </div>
 
@@ -764,51 +778,59 @@
       <div id="recordList"></div>
     </section>
 
-    <!-- TAB 3: 請款與備份 -->
+    <!-- TAB 3: 對帳匯出 -->
     <section id="view-export" class="view">
       <div class="card">
         <label>LINE 文字對帳單（依「紀錄統計」目前篩選條件產生）</label>
         <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="modeClientBtn" onclick="setExportMode('client')">🏢 營造／業主對帳單</button>
-          <button type="button" class="mode-btn" id="modeWorkerBtn" onclick="setExportMode('worker')">👷 員工請款單（隱藏利潤）</button>
+          <button type="button" class="mode-btn active" id="modeClientBtn" onclick="setExportMode('client')">🏢 業主對帳單</button>
+          <button type="button" class="mode-btn" id="modeWorkerBtn" onclick="setExportMode('worker')">👷 員工請款單</button>
         </div>
         <div id="clientTaxWrap" style="margin-bottom:10px;">
           <label class="check-pill">
             <input type="checkbox" id="includeTaxChk" onchange="renderReport()" />
-            <span>含稅（+5% 營業稅，自動排除「免開票」明細）</span>
+            <span>含稅（+5% 營業稅，自動排除「免開票」）</span>
           </label>
         </div>
-        <div id="workerExportWrap" style="display:none; margin-bottom:10px;" class="section-box">
-          <label for="workerPaidOverride" style="font-size:0.9rem;">整批累計已付員工金額（選填；留空則自動加總每筆已付）</label>
-          <input type="number" id="workerPaidOverride" step="100" min="0" placeholder="例：50000（直接扣除並計算剩餘尾款）" oninput="renderReport()" />
-          <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-top:6px;">
-            🔒 此模式會自動隱藏：業主報價、您的利潤、對方公司名稱、統一編號、發票號碼與營業稅。
-          </div>
+        <div id="workerExportWrap" style="display:none; margin-bottom:10px;">
+          <label for="workerPaidOverride" style="font-size:0.9rem;">整批已付員工金額（選填；留空自動加總）</label>
+          <input type="number" id="workerPaidOverride" step="100" min="0" placeholder="例：50000" oninput="renderReport()" />
         </div>
         <pre class="report-preview" id="reportPreview"></pre>
         <button class="btn-primary" onclick="copyReport()">複製文字對帳單（貼到 LINE）</button>
       </div>
 
       <div class="card">
-        <label>匯出與資料備份</label>
+        <label>匯出明細</label>
         <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn-secondary" onclick="exportCSV()">匯出 Excel CSV 檔案（含利潤與尾款）</button>
+          <button class="btn-secondary" onclick="exportCSV()">匯出 Excel CSV 檔案</button>
+          <button class="btn-secondary" onclick="exportJSON()">下載 JSON 備份檔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 設定管理（獨立分頁，恢復舊版好找程度） -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <label>⚙️ 常用人員／工種預設單價</label>
+        <div id="defaultWorkersList"></div>
+        <div class="row-2" style="margin-top:10px;">
+          <input type="text" id="newDefWorker" placeholder="工種或姓名" />
+          <input type="number" id="newDefRate" placeholder="預設單價" step="100" />
+        </div>
+        <button class="btn-primary" style="margin-top:10px;" onclick="addDefaultWorker()">新增／更新常用工種</button>
+        <button class="btn-secondary" style="margin-top:8px;" onclick="resetDefaultWorkers()">恢復預設工種清單</button>
+      </div>
+
+      <div class="card">
+        <label>💾 備份與還原</label>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
           <button class="btn-secondary" onclick="exportJSON()">下載 JSON 備份檔</button>
           <label class="btn-secondary" style="text-align:center; margin:0; cursor:pointer;">
             還原 JSON 備份檔
             <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
           </label>
         </div>
-      </div>
-
-      <div class="card">
-        <label>常用人員／工種預設單價</label>
-        <div id="defaultWorkersList"></div>
-        <div class="row-2" style="margin-top:10px;">
-          <input type="text" id="newDefWorker" placeholder="工種或姓名" />
-          <input type="number" id="newDefRate" placeholder="預設單價" step="100" />
-        </div>
-        <button class="btn-secondary" style="margin-top:8px;" onclick="addDefaultWorker()">新增常用工種</button>
       </div>
     </section>
   </main>
@@ -826,6 +848,10 @@
       <span>📤</span>
       <span>對帳匯出</span>
     </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span>⚙️</span>
+      <span>設定管理</span>
+    </button>
   </nav>
 
   <script>
@@ -841,9 +867,9 @@
     ];
 
     let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let workers = JSON.parse(localStorage.getItem(WORKERS_KEY) || 'null') || DEFAULT_WORKERS;
+    let workers = JSON.parse(localStorage.getItem(WORKERS_KEY) || 'null') || DEFAULT_WORKERS.slice();
     let selectedGong = 1;
-    let exportMode = 'client'; // 'client' | 'worker'
+    let exportMode = 'client';
     let themes = ['light', 'dark', 'sun'];
     let currentThemeIdx = Math.max(0, themes.indexOf(localStorage.getItem(THEME_KEY) || 'light'));
 
@@ -927,7 +953,15 @@
       document.getElementById('invoiceNoWrap').style.display = st === 'issued' ? 'block' : 'none';
     }
 
-    function updateWorkerCostPreview() {
+    function updateFoldHints() {
+      const comp = document.getElementById('recCompany').value.trim();
+      const invSt = document.getElementById('recInvoiceStatus').value;
+      const invNo = document.getElementById('recInvoiceNo').value.trim();
+      const invHint = comp || invNo || invSt !== 'unissued'
+        ? `${comp || '未填公司'}・${getInvoiceLabel(invSt)}`
+        : '未填';
+      document.getElementById('foldInvoiceSummary').textContent = invHint;
+
       const rate = Number(document.getElementById('recRate').value || 0);
       const ot = Number(document.getElementById('recOt').value || 0);
       const clientTotal = getSubtotal(selectedGong, rate, ot);
@@ -939,16 +973,10 @@
       const profit = clientTotal - cost;
       const balance = Math.max(0, cost - paid);
 
-      const pfEl = document.getElementById('profitPreview');
-      pfEl.textContent = `預估利潤 $${fmtNum(profit)}`;
-      pfEl.className = 'badge ' + (profit >= 0 ? 'badge-ok' : 'badge-bad');
-
-      document.getElementById('workerBalancePreview').textContent = `待付尾款：$${fmtNum(balance)}`;
-      let stText = '未請款';
-      if (cost > 0 && paid >= cost) stText = '已請款';
-      else if (paid > 0 && paid < cost) stText = '部分請款';
-      else if (fullChk) stText = '已請款';
-      document.getElementById('workerStatusPreview').textContent = `員工狀態：${stText}`;
+      document.getElementById('profitHint').textContent =
+        `預估利潤：$${fmtNum(profit)} ｜ 待付尾款：$${fmtNum(balance)}`;
+      document.getElementById('foldBillingSummary').textContent =
+        rawCost !== '' || paid > 0 ? `應領$${fmtNum(cost)}・剩$${fmtNum(balance)}` : '同小計';
     }
 
     function updateSubtotalPreview() {
@@ -959,7 +987,7 @@
       if (ot > 0) formula += ` + 加班 $${fmtNum(ot)}`;
       document.getElementById('subtotalFormula').textContent = formula;
       document.getElementById('subtotalDisplay').textContent = `$${fmtNum(total)}`;
-      updateWorkerCostPreview();
+      updateFoldHints();
     }
 
     function initGongButtons() {
@@ -992,19 +1020,13 @@
 
     function refreshSuggestions() {
       const sites = [...new Set(records.map(r => r.site).filter(Boolean))];
-      const siteList = document.getElementById('siteList');
-      siteList.innerHTML = sites.map(s => `<option value="${s}"></option>`).join('');
-
-      const siteChips = document.getElementById('siteChips');
-      siteChips.innerHTML = sites.slice(0, 6).map(s =>
+      document.getElementById('siteList').innerHTML = sites.map(s => `<option value="${s}"></option>`).join('');
+      document.getElementById('siteChips').innerHTML = sites.slice(0, 6).map(s =>
         `<span class="chip" onclick="document.getElementById('recSite').value='${s.replace(/'/g, "\\'")}'">${s}</span>`
       ).join('');
 
-      const workerList = document.getElementById('workerList');
-      workerList.innerHTML = workers.map(w => `<option value="${w.name}"></option>`).join('');
-
-      const workerChips = document.getElementById('workerChips');
-      workerChips.innerHTML = workers.map(w =>
+      document.getElementById('workerList').innerHTML = workers.map(w => `<option value="${w.name}"></option>`).join('');
+      document.getElementById('workerChips').innerHTML = workers.map(w =>
         `<span class="chip" onclick="selectWorkerChip('${w.name.replace(/'/g, "\\'")}', ${w.rate})">${w.name} ($${fmtNum(w.rate)})</span>`
       ).join('');
 
@@ -1014,12 +1036,14 @@
       if (sites.includes(prevSite)) filterSite.value = prevSite;
 
       const defList = document.getElementById('defaultWorkersList');
-      defList.innerHTML = workers.map((w, idx) => `
-        <div class="worker-row">
-          <span><strong>${w.name}</strong> — $${fmtNum(w.rate)} / 工</span>
-          <button class="btn-danger" onclick="removeDefaultWorker(${idx})">刪除</button>
-        </div>
-      `).join('');
+      defList.innerHTML = workers.length
+        ? workers.map((w, idx) => `
+            <div class="worker-row">
+              <span><strong>${w.name}</strong> — $${fmtNum(w.rate)} / 工</span>
+              <button class="btn-danger" onclick="removeDefaultWorker(${idx})">刪除</button>
+            </div>
+          `).join('')
+        : `<div style="color:var(--text-muted); padding:8px 0;">尚無常用工種</div>`;
     }
 
     function selectWorkerChip(name, rate) {
@@ -1051,6 +1075,13 @@
       refreshSuggestions();
     }
 
+    function resetDefaultWorkers() {
+      workers = DEFAULT_WORKERS.slice();
+      localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
+      refreshSuggestions();
+      showToast('已恢復預設工種');
+    }
+
     function saveRecord() {
       const editId = document.getElementById('editId').value;
       const date = document.getElementById('recDate').value;
@@ -1059,11 +1090,13 @@
       const rate = Number(document.getElementById('recRate').value || 0);
       const ot = Number(document.getElementById('recOt').value || 0);
       const note = document.getElementById('recNote').value.trim();
+
       const company = document.getElementById('recCompany').value.trim();
       const taxId = document.getElementById('recTaxId').value.replace(/\D/g, '').slice(0, 8);
       const invoiceStatus = document.getElementById('recInvoiceStatus').value || 'unissued';
       const invoiceNo = invoiceStatus === 'issued' ? document.getElementById('recInvoiceNo').value.trim().toUpperCase() : '';
       const clientClaimed = document.getElementById('recClientClaimed').checked;
+
       const total = getSubtotal(selectedGong, rate, ot);
       const rawCost = document.getElementById('recWorkerCost').value.trim();
       const workerCost = rawCost !== '' && !isNaN(Number(rawCost)) ? Math.round(Number(rawCost)) : null;
@@ -1084,22 +1117,9 @@
 
       const rec = {
         id: editId || String(Date.now()),
-        date,
-        site,
-        worker,
-        gong: selectedGong,
-        rate,
-        ot,
-        note,
-        company,
-        taxId,
-        invoiceStatus,
-        invoiceNo,
-        workerCost,
-        workerPaidAmt,
-        workerPaid,
-        clientClaimed,
-        total
+        date, site, worker, gong: selectedGong, rate, ot, note,
+        company, taxId, invoiceStatus, invoiceNo,
+        workerCost, workerPaidAmt, workerPaid, clientClaimed, total
       };
 
       if (editId) {
@@ -1132,6 +1152,8 @@
       document.getElementById('recWorkerPaidAmt').value = '';
       document.getElementById('recWorkerFullPaid').checked = false;
       document.getElementById('recClientClaimed').checked = false;
+      document.getElementById('foldInvoice').open = false;
+      document.getElementById('foldBilling').open = false;
       syncInvoiceUI();
       document.getElementById('saveBtn').textContent = '儲存點工紀錄';
       document.getElementById('cancelEditBtn').style.display = 'none';
@@ -1151,6 +1173,7 @@
       document.getElementById('recRate').value = r.rate;
       document.getElementById('recOt').value = r.ot || 0;
       document.getElementById('recNote').value = r.note || '';
+
       document.getElementById('recCompany').value = r.company || '';
       document.getElementById('recTaxId').value = r.taxId || '';
       document.getElementById('recInvoiceStatus').value = r.invoiceStatus || 'unissued';
@@ -1160,6 +1183,13 @@
       document.getElementById('recWorkerFullPaid').checked = getWorkerStatus(r) === 'paid';
       document.getElementById('recClientClaimed').checked = Boolean(r.clientClaimed);
       syncInvoiceUI();
+
+      if (r.company || r.taxId || r.invoiceNo || (r.invoiceStatus && r.invoiceStatus !== 'unissued')) {
+        document.getElementById('foldInvoice').open = true;
+      }
+      if ((r.workerCost !== undefined && r.workerCost !== null) || getWorkerPaidAmt(r) > 0 || r.clientClaimed) {
+        document.getElementById('foldBilling').open = true;
+      }
 
       const g = getGongValue(r);
       selectedGong = g;
@@ -1226,7 +1256,7 @@
       } else {
         r.workerPaid = true;
         r.workerPaidAmt = getWorkerCost(r);
-        showToast('已標記：員工已全額付清');
+        showToast('已標記：員工已請款');
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       renderList();
@@ -1266,11 +1296,10 @@
       document.getElementById('statUnclaimedClient').textContent = `$${fmtNum(unclaimedClientSum)}`;
 
       const bdCard = document.getElementById('workerBreakdownCard');
-      const bdList = document.getElementById('workerBreakdownList');
       const wKeys = Object.keys(byWorker);
       if (wKeys.length > 0) {
         bdCard.style.display = 'block';
-        bdList.innerHTML = wKeys.map(k => `
+        document.getElementById('workerBreakdownList').innerHTML = wKeys.map(k => `
           <div class="breakdown-row">
             <span>${k}</span>
             <span>${byWorker[k].gong} 工 / $${fmtNum(byWorker[k].money)}</span>
@@ -1297,20 +1326,18 @@
             <div class="record-top">
               <div>
                 <div class="record-site">${r.site}</div>
-                <div class="record-meta">${r.date} ｜ ${r.worker}</div>
+                <div class="record-meta">${r.date} ｜ ${r.worker} ｜ ${g}工 × $${fmtNum(r.rate)}${otText}</div>
               </div>
               <div class="record-amount">$${fmtNum(r.total)}</div>
             </div>
-            <div class="record-meta">${g}工 × $${fmtNum(r.rate)}${otText}</div>
-            <div class="badge-row">
-              ${r.company ? `<span class="badge">🏢 ${r.company}${r.taxId ? ` (${r.taxId})` : ''}</span>` : ''}
-              <button type="button" class="badge badge-btn ${st === 'paid' ? 'badge-ok' : (st === 'partial' ? 'badge-warn' : 'badge-bad')}" onclick="toggleWorkerPaid('${r.id}')">
-                員工：${getWorkerStatusLabel(r)}${st === 'partial' ? ` (已付$${fmtNum(paid)}/剩$${fmtNum(bal)})` : ''}
+            <div class="pill-row">
+              <button type="button" class="pill ${st === 'paid' ? 'ok' : (st === 'partial' ? 'warn' : 'bad')}" onclick="toggleWorkerPaid('${r.id}')">
+                員工${getWorkerStatusLabel(r)}${st === 'partial' ? ` 剩$${fmtNum(bal)}` : ''}
               </button>
-              <button type="button" class="badge badge-btn ${r.clientClaimed ? 'badge-ok' : 'badge-warn'}" onclick="toggleClientClaimed('${r.id}')">
-                業主：${r.clientClaimed ? '已請款' : '未請款'}
+              <button type="button" class="pill ${r.clientClaimed ? 'ok' : 'warn'}" onclick="toggleClientClaimed('${r.id}')">
+                業主${r.clientClaimed ? '已請款' : '未請款'}
               </button>
-              <span class="badge">${getInvoiceLabel(r.invoiceStatus)}${r.invoiceNo ? ` ${r.invoiceNo}` : ''}</span>
+              <span class="pill">${getInvoiceLabel(r.invoiceStatus)}${r.company ? `・${r.company}` : ''}</span>
             </div>
             ${r.note ? `<div class="record-note">${r.note}</div>` : ''}
             <div class="record-actions">
@@ -1339,89 +1366,63 @@
       const s = document.getElementById('filterSite').value || '全部案場';
 
       if (exportMode === 'worker') {
-        const lines = [];
-        lines.push(`【員工請款對帳單】`);
-        lines.push(`期間：${m}`);
-        lines.push(`案場：${s}`);
-        lines.push(`--------------------`);
-        let totalGong = 0;
-        let totalCost = 0;
-        let totalPaid = 0;
-
+        const lines = ['【員工請款對帳單】', `期間：${m}`, `案場：${s}`, '--------------------'];
+        let totalGong = 0, totalCost = 0, totalPaid = 0;
         filtered.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
-          const mmdd = r.date.slice(5);
           const g = getGongValue(r);
           const cost = getWorkerCost(r);
-          const paid = getWorkerPaidAmt(r);
           totalGong += g;
           totalCost += cost;
-          totalPaid += paid;
+          totalPaid += getWorkerPaidAmt(r);
           const noteStr = r.note ? ` (${r.note})` : '';
-          lines.push(`${mmdd} ${r.site} ${r.worker} ${g}工 應領$${fmtNum(cost)}${noteStr}`);
+          lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} ${g}工 應領$${fmtNum(cost)}${noteStr}`);
         });
-
         const overrideRaw = document.getElementById('workerPaidOverride').value.trim();
         if (overrideRaw !== '' && !isNaN(Number(overrideRaw))) {
           totalPaid = Math.max(0, Math.round(Number(overrideRaw)));
         }
-        const balance = Math.max(0, totalCost - totalPaid);
-        const stTxt = totalCost > 0 && totalPaid >= totalCost ? '已全額請款' : (totalPaid > 0 ? '部分請款' : '未請款');
-
-        lines.push(`--------------------`);
+        const bal = Math.max(0, totalCost - totalPaid);
+        lines.push('--------------------');
         lines.push(`總工數：${totalGong}工`);
         lines.push(`應領總額：$${fmtNum(totalCost)}`);
         lines.push(`累計已付：$${fmtNum(totalPaid)}`);
-        lines.push(`剩餘待付尾款：$${fmtNum(balance)}（${stTxt}）`);
+        lines.push(`剩餘尾款：$${fmtNum(bal)}`);
         return lines.join('\n');
       }
 
-      const lines = [];
-      lines.push(`【工程點工對帳單】`);
-      lines.push(`期間：${m}`);
-      lines.push(`案場：${s}`);
-      const firstWithCompany = filtered.find(r => r.company);
-      if (firstWithCompany) {
-        lines.push(`對方公司：${firstWithCompany.company}${firstWithCompany.taxId ? `（統編：${firstWithCompany.taxId}）` : ''}`);
-      }
-      lines.push(`--------------------`);
+      const lines = ['【工程點工對帳單】', `期間：${m}`, `案場：${s}`];
+      const firstComp = filtered.find(r => r.company);
+      if (firstComp) lines.push(`對方公司：${firstComp.company}${firstComp.taxId ? `（統編：${firstComp.taxId}）` : ''}`);
+      lines.push('--------------------');
 
-      let totalGong = 0;
-      let totalMoney = 0;
-      let taxableMoney = 0;
+      let totalGong = 0, totalMoney = 0, taxableMoney = 0;
       const byWorker = {};
-
       filtered.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
-        const mmdd = r.date.slice(5);
         const g = getGongValue(r);
-        totalGong += g;
         const amt = Number(r.total || 0);
+        totalGong += g;
         totalMoney += amt;
         if ((r.invoiceStatus || 'unissued') !== 'exempt') taxableMoney += amt;
         if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, money: 0 };
         byWorker[r.worker].gong += g;
         byWorker[r.worker].money += amt;
-
         const otStr = r.ot > 0 ? ` 加班:$${fmtNum(r.ot)}` : '';
         const invStr = r.invoiceStatus === 'exempt' ? ' [免開票]' : (r.invoiceNo ? ` [發票:${r.invoiceNo}]` : '');
         const noteStr = r.note ? ` (${r.note})` : '';
-        lines.push(`${mmdd} ${r.site} ${r.worker} 單價:$${fmtNum(r.rate)} / ${g}工${otStr} 共$${fmtNum(r.total)}${invStr}${noteStr}`);
+        lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} 單價:$${fmtNum(r.rate)} / ${g}工${otStr} 共$${fmtNum(amt)}${invStr}${noteStr}`);
       });
-
-      lines.push(`--------------------`);
-      lines.push(`【各工種合計】`);
-      Object.keys(byWorker).forEach(k => {
-        lines.push(`${k}：${byWorker[k].gong}工 / $${fmtNum(byWorker[k].money)}`);
-      });
-      lines.push(`--------------------`);
+      lines.push('--------------------');
+      lines.push('【各工種合計】');
+      Object.keys(byWorker).forEach(k => lines.push(`${k}：${byWorker[k].gong}工 / $${fmtNum(byWorker[k].money)}`));
+      lines.push('--------------------');
       lines.push(`總工數：${totalGong}工`);
-      const incTax = document.getElementById('includeTaxChk').checked;
-      if (incTax) {
+      if (document.getElementById('includeTaxChk').checked) {
         const tax = Math.round(taxableMoney * 0.05);
         lines.push(`小計（未稅）：$${fmtNum(totalMoney)}`);
         lines.push(`營業稅（5%）：$${fmtNum(tax)}`);
         lines.push(`總金額（含稅）：$${fmtNum(totalMoney + tax)}`);
       } else {
-        lines.push(`總金額（未稅）：$${fmtNum(totalMoney)}`);
+        lines.push(`總金額：$${fmtNum(totalMoney)}`);
       }
       return lines.join('\n');
     }
@@ -1447,33 +1448,23 @@
 
     function exportCSV() {
       const filtered = getFilteredRecords();
-      if (filtered.length === 0) {
-        showToast('沒有可匯出的資料');
-        return;
-      }
-      const header = ['日期', '案場', '對方公司', '統一編號', '人員／工種', '工數', '單價', '加班費', '業主小計', '員工應領總額', '員工已付', '待付尾款', '預估利潤', '員工狀態', '業主已請款', '發票狀態', '發票號碼', '備註'];
+      if (filtered.length === 0) { showToast('沒有可匯出的資料'); return; }
+      const header = ['日期', '案場', '對方公司', '統一編號', '人員／工種', '工數', '單價', '加班費', '業主小計', '員工應領', '員工已付', '待付尾款', '預估利潤', '員工狀態', '業主已請款', '發票狀態', '發票號碼', '備註'];
       const rows = filtered.map(r => [
         r.date,
         `"${(r.site || '').replace(/"/g, '""')}"`,
         `"${(r.company || '').replace(/"/g, '""')}"`,
         r.taxId || '',
         `"${(r.worker || '').replace(/"/g, '""')}"`,
-        getGongValue(r),
-        r.rate,
-        r.ot || 0,
-        r.total,
-        getWorkerCost(r),
-        getWorkerPaidAmt(r),
+        getGongValue(r), r.rate, r.ot || 0, r.total,
+        getWorkerCost(r), getWorkerPaidAmt(r),
         Math.max(0, getWorkerCost(r) - getWorkerPaidAmt(r)),
         Number(r.total || 0) - getWorkerCost(r),
-        getWorkerStatusLabel(r),
-        r.clientClaimed ? '是' : '否',
-        getInvoiceLabel(r.invoiceStatus),
-        r.invoiceNo || '',
+        getWorkerStatusLabel(r), r.clientClaimed ? '是' : '否',
+        getInvoiceLabel(r.invoiceStatus), r.invoiceNo || '',
         `"${(r.note || '').replace(/"/g, '""')}"`
       ].join(','));
-      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
-      downloadFile(csv, `工程點工明細_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
+      downloadFile('\uFEFF' + [header.join(','), ...rows].join('\n'), `工程點工明細_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
     }
 
     function exportJSON() {
@@ -1488,21 +1479,11 @@
       reader.onload = ev => {
         try {
           const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.records)) {
-            records = data.records;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-          }
-          if (Array.isArray(data.workers)) {
-            workers = data.workers;
-            localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-          }
-          refreshSuggestions();
-          renderList();
-          renderReport();
+          if (Array.isArray(data.records)) { records = data.records; localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+          if (Array.isArray(data.workers)) { workers = data.workers; localStorage.setItem(WORKERS_KEY, JSON.stringify(workers)); }
+          refreshSuggestions(); renderList(); renderReport();
           showToast('備份還原成功');
-        } catch (err) {
-          showToast('檔案格式錯誤');
-        }
+        } catch (err) { showToast('檔案格式錯誤'); }
       };
       reader.readAsText(file);
     }
@@ -1511,11 +1492,8 @@
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
@@ -1525,22 +1503,14 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'list') renderList();
       if (tab === 'export') renderReport();
+      if (tab === 'settings') refreshSuggestions();
     }
 
-    // Dynamic PWA Manifest
     (function setupManifest() {
       const manifest = {
-        name: '工程點工紀錄',
-        short_name: '工程點工',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f3f4f6',
-        theme_color: '#F59E0B',
-        icons: [{
-          src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#F59E0B"/><text x="96" y="122" font-size="96" text-anchor="middle">工</text></svg>'),
-          sizes: '192x192',
-          type: 'image/svg+xml'
-        }]
+        name: '工程點工紀錄', short_name: '工程點工', start_url: '.', display: 'standalone',
+        background_color: '#f3f4f6', theme_color: '#F59E0B',
+        icons: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#F59E0B"/><text x="96" y="122" font-size="96" text-anchor="middle">工</text></svg>'), sizes: '192x192', type: 'image/svg+xml' }]
       };
       const link = document.createElement('link');
       link.rel = 'manifest';
@@ -1548,37 +1518,27 @@
       document.head.appendChild(link);
     })();
 
-    // Init
     applyTheme();
     document.getElementById('recDate').value = getTodayStr();
-    document.getElementById('recRate').addEventListener('input', updateSubtotalPreview);
-    document.getElementById('recOt').addEventListener('input', updateSubtotalPreview);
-    document.getElementById('filterMonth').addEventListener('change', () => { renderList(); renderReport(); });
-    document.getElementById('filterSite').addEventListener('change', () => { renderList(); renderReport(); });
-    document.getElementById('filterWorkerPaid').addEventListener('change', () => { renderList(); renderReport(); });
-    document.getElementById('filterClientClaimed').addEventListener('change', () => { renderList(); renderReport(); });
-    document.getElementById('filterInvoice').addEventListener('change', () => { renderList(); renderReport(); });
-    document.getElementById('recWorkerCost').addEventListener('input', updateWorkerCostPreview);
-    document.getElementById('recWorkerPaidAmt').addEventListener('input', () => {
-      const rawCost = document.getElementById('recWorkerCost').value.trim();
-      const rate = Number(document.getElementById('recRate').value || 0);
-      const ot = Number(document.getElementById('recOt').value || 0);
-      const cost = rawCost !== '' ? Number(rawCost) : getSubtotal(selectedGong, rate, ot);
-      const paid = Number(document.getElementById('recWorkerPaidAmt').value || 0);
-      document.getElementById('recWorkerFullPaid').checked = cost > 0 && paid >= cost;
-      updateWorkerCostPreview();
+    ['recRate', 'recOt', 'recWorkerCost', 'recWorkerPaidAmt'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSubtotalPreview);
+    });
+    ['recCompany', 'recInvoiceNo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFoldHints);
+    });
+    ['filterMonth', 'filterSite', 'filterWorkerPaid', 'filterClientClaimed', 'filterInvoice'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => { renderList(); renderReport(); });
     });
     document.getElementById('recWorkerFullPaid').addEventListener('change', () => {
       if (document.getElementById('recWorkerFullPaid').checked) {
         const rawCost = document.getElementById('recWorkerCost').value.trim();
-        const rate = Number(document.getElementById('recRate').value || 0);
-        const ot = Number(document.getElementById('recOt').value || 0);
-        const cost = rawCost !== '' ? Math.round(Number(rawCost)) : getSubtotal(selectedGong, rate, ot);
+        const total = getSubtotal(selectedGong, Number(document.getElementById('recRate').value || 0), Number(document.getElementById('recOt').value || 0));
+        const cost = rawCost !== '' ? Math.round(Number(rawCost)) : total;
         document.getElementById('recWorkerPaidAmt').value = cost > 0 ? cost : '';
       } else {
         document.getElementById('recWorkerPaidAmt').value = '';
       }
-      updateWorkerCostPreview();
+      updateFoldHints();
     });
     initGongButtons();
     refreshSuggestions();

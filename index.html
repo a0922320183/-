@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -60,531 +60,166 @@
       --shadow: none;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.5;
+      background-color: var(--bg); color: var(--text); font-size: 16px; line-height: 1.5;
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--surface);
-      border-bottom: 2px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: sticky; top: 0; z-index: 80;
+      background-color: var(--surface); border-bottom: 2px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex; justify-content: space-between; align-items: center;
       box-shadow: var(--shadow);
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 
     .theme-btn {
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--surface-alt); color: var(--text); border: 2px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
     }
 
-    main {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .view {
-      display: none;
-    }
-    .view.active {
-      display: block;
-    }
+    main { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
 
     .card {
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
+      background-color: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
 
-    .form-group {
-      margin-bottom: 14px;
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+
+    input[type="text"], input[type="number"], input[type="date"], input[type="month"], select, textarea {
+      width: 100%; padding: 12px; font-size: 1.05rem; font-weight: 600;
+      color: var(--text); background-color: var(--bg); border: 2px solid var(--border);
+      border-radius: 10px; outline: none;
     }
 
-    label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 1rem;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    input[type="date"],
-    input[type="month"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      background-color: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-    }
-
-    .row-2 > * {
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    input[type="date"],
-    input[type="month"] {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      padding: 10px 8px;
-      font-size: 0.95rem;
-      -webkit-appearance: none;
-      appearance: none;
-    }
+    .row-2 > * { min-width: 0; overflow: hidden; }
+    input[type="date"], input[type="month"] { width: 100%; max-width: 100%; min-width: 0; padding: 10px 8px; font-size: 0.95rem; -webkit-appearance: none; appearance: none; }
 
     @media (max-width: 420px) {
-      .nav-btn {
-        font-size: 0.75rem;
-        padding: 8px 2px;
-      }
-      input[type="date"],
-      input[type="month"] {
-        font-size: 0.88rem;
-        padding: 10px 6px;
-      }
+      .nav-btn { font-size: 0.75rem; padding: 8px 2px; }
+      input[type="date"], input[type="month"] { font-size: 0.88rem; padding: 10px 6px; }
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
     .chip {
-      background-color: var(--surface-alt);
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
+      background-color: var(--surface-alt); color: var(--text); border: 2px solid var(--border);
+      border-radius: 10px; padding: 9px 13px; font-size: 0.92rem; font-weight: 700; cursor: pointer; user-select: none;
     }
+    .chip.selected { background-color: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .chip.mini { padding: 6px 10px; font-size: 0.85rem; }
 
-    .chip.selected {
-      background-color: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-    }
-
-    .gong-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .gong-btn {
-      padding: 13px 8px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .gong-btn.selected {
-      background-color: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .subtotal-box {
-      background-color: var(--accent-bg);
-      color: var(--accent-text);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      margin-bottom: 14px;
+      background-color: var(--accent-bg); color: var(--accent-text); border: 2px solid var(--primary);
+      border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 1.15rem; margin-bottom: 14px;
     }
 
     .btn-primary {
-      width: 100%;
-      padding: 15px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      background-color: var(--primary);
-      color: var(--primary-text);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      cursor: pointer;
+      width: 100%; padding: 15px; font-size: 1.15rem; font-weight: 800;
+      background-color: var(--primary); color: var(--primary-text); border: 2px solid var(--primary);
+      border-radius: 12px; cursor: pointer;
     }
-
     .btn-secondary {
-      width: 100%;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 700;
-      background-color: var(--surface-alt);
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
+      width: 100%; padding: 13px; font-size: 1rem; font-weight: 700;
+      background-color: var(--surface-alt); color: var(--text); border: 2px solid var(--border);
+      border-radius: 12px; cursor: pointer;
+    }
+    .btn-danger { background-color: var(--danger); color: #ffffff; border: 2px solid var(--danger); border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+    .btn-edit { background-color: var(--surface-alt); color: var(--text); border: 2px solid var(--border); border-radius: 8px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+
+    .quick-gong-box {
+      background-color: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px;
+    }
+    .quick-gong-title {
+      font-size: 0.92rem; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .quick-gong-summary {
+      background-color: var(--surface); border: 1.5px solid var(--primary); border-radius: 10px;
+      padding: 10px 12px; margin-top: 10px; font-size: 0.92rem; font-weight: 800; line-height: 1.6;
     }
 
-    .btn-danger {
-      background-color: var(--danger);
-      color: #ffffff;
-      border: 2px solid var(--danger);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-edit {
-      background-color: var(--surface-alt);
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* 折疊區塊（預設收合，維持舊版順暢度） */
     details.fold-card {
-      background-color: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      background-color: var(--bg); border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
     }
-
     details.fold-card > summary {
-      list-style: none;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 0.96rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
+      list-style: none; cursor: pointer; font-weight: 800; font-size: 0.96rem;
+      display: flex; justify-content: space-between; align-items: center; user-select: none;
     }
-
-    details.fold-card > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.fold-card[open] > summary {
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .fold-hint {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
+    details.fold-card > summary::-webkit-details-marker { display: none; }
+    details.fold-card[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .fold-hint { font-size: 0.82rem; color: var(--text-muted); font-weight: 700; }
 
     .check-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      margin-bottom: 0;
+      display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+      background-color: var(--surface); border: 2px solid var(--border); border-radius: 10px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 0;
     }
+    .check-pill input { width: 18px; height: 18px; accent-color: var(--primary); }
 
-    .check-pill input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--primary);
-    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .stat-card { background-color: var(--accent-bg); color: var(--accent-text); border: 2px solid var(--primary); border-radius: 12px; padding: 13px; text-align: center; }
+    .stat-card-sub { background-color: var(--surface); color: var(--text); border: 2px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-label { font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .stat-val { font-size: 1.45rem; font-weight: 900; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .stat-card {
-      background-color: var(--accent-bg);
-      color: var(--accent-text);
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      padding: 13px;
-      text-align: center;
-    }
-
-    .stat-card-sub {
-      background-color: var(--surface);
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .stat-val {
-      font-size: 1.45rem;
-      font-weight: 900;
-    }
-
-    .record-item {
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-    }
-
-    .record-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 4px;
-    }
-
-    .record-site {
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .record-amount {
-      font-size: 1.18rem;
-      font-weight: 900;
-      color: var(--primary);
-    }
-
-    .record-meta {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .pill {
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .pill.ok {
-      background-color: #d1fae5;
-      color: #065f46;
-      border-color: #10b981;
-    }
-
-    .pill.warn {
-      background-color: #fef3c7;
-      color: #92400e;
-      border-color: #f59e0b;
-    }
-
-    .pill.bad {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border-color: #ef4444;
-    }
-
-    .record-note {
-      font-size: 0.92rem;
-      background-color: var(--bg);
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .record-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
-    .breakdown-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px 0;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
+    .record-item { background-color: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 13px 14px; margin-bottom: 10px; }
+    .record-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+    .record-site { font-size: 1.08rem; font-weight: 800; }
+    .record-amount { font-size: 1.18rem; font-weight: 900; color: var(--primary); }
+    .record-meta { font-size: 0.92rem; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .pill { font-size: 0.8rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; border: 1.5px solid var(--border); background-color: var(--surface-alt); color: var(--text); cursor: pointer; }
+    .pill.ok { background-color: #d1fae5; color: #065f46; border-color: #10b981; }
+    .pill.warn { background-color: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .pill.bad { background-color: #fee2e2; color: #991b1b; border-color: #ef4444; }
+    .record-note { font-size: 0.92rem; background-color: var(--bg); padding: 7px 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
+    .record-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.95rem; font-weight: 700; }
 
     pre.report-preview {
-      background-color: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 340px;
-      overflow-y: auto;
-      margin: 0 0 12px 0;
+      background-color: var(--bg); border: 2px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem;
+      white-space: pre-wrap; word-break: break-word; max-height: 340px; overflow-y: auto; margin: 0 0 12px 0;
     }
 
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .mode-btn { padding: 10px 8px; font-size: 0.92rem; font-weight: 800; border: 2px solid var(--border); border-radius: 10px; background-color: var(--surface-alt); color: var(--text); cursor: pointer; }
+    .mode-btn.active { background-color: var(--primary); color: var(--primary-text); border-color: var(--primary); }
 
-    .mode-btn {
-      padding: 10px 8px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      background-color: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background-color: var(--primary);
-      color: var(--primary-text);
-      border-color: var(--primary);
-    }
-
-    .worker-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .worker-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .pay-log-box { background-color: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+    .pay-log-item { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 700; padding: 5px 0; border-bottom: 1px dashed var(--border); }
+    .pay-log-item:last-child { border-bottom: none; }
+    .btn-mini { background: var(--surface-alt); color: var(--text); border: 1.5px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background-color: var(--surface);
-      border-top: 2px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding-bottom: env(safe-area-inset-bottom);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background-color: var(--surface); border-top: 2px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom);
     }
-
-    .nav-btn {
-      padding: 10px 4px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .nav-btn.active {
-      color: var(--primary);
-      background-color: var(--accent-bg);
-    }
+    .nav-btn { padding: 10px 4px; border: none; background: transparent; color: var(--text-muted); font-size: 0.85rem; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-btn.active { color: var(--primary); background-color: var(--accent-bg); }
 
     .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: #111827;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      background-color: #111827; color: #ffffff; padding: 10px 18px; border-radius: 999px;
+      font-weight: 700; font-size: 0.95rem; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s;
     }
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -596,7 +231,6 @@
   <div id="toast" class="toast">已儲存</div>
 
   <main>
-    <!-- TAB 1: 新增點工（維持舊版順暢主流程，新欄位預設折疊） -->
     <section id="view-add" class="view active">
       <div class="card">
         <input type="hidden" id="editId" value="" />
@@ -628,19 +262,98 @@
         </div>
 
         <div id="gongInputsWrap">
-        <div class="form-group">
-          <div class="gong-grid" id="gongButtons">
-            <button type="button" class="gong-btn selected" data-val="1">1工</button>
-            <button type="button" class="gong-btn" data-val="2">2工</button>
-            <button type="button" class="gong-btn" data-val="3">3工</button>
-            <button type="button" class="gong-btn" data-val="4">4工</button>
-            <button type="button" class="gong-btn" data-val="5">5工</button>
-            <button type="button" class="gong-btn" data-val="custom">自訂工數</button>
+          <div class="quick-gong-box">
+            <div class="quick-gong-title">
+              <span>⚡ 點工快速算（出幾人／付幾人／賺多少）</span>
+              <button type="button" class="chip mini" onclick="applyQuickGongToForm()">套用進明細</button>
+            </div>
+            <div class="row-2">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="recRate">師傅底價／單工（元）</label>
+                <input type="number" id="recRate" step="100" min="0" value="3500" oninput="syncQuickGong()" />
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label for="recMarginPerGong">每工抽成／賺（元）</label>
+                <input type="number" id="recMarginPerGong" step="100" min="0" value="500" oninput="syncQuickGong()" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>今天出去幾工／幾人（點一下就選）</label>
+              <div class="chip-row" id="quickHeadChips">
+                <span class="chip mini" data-head="1" onclick="setQuickHead(1)">1人</span>
+                <span class="chip mini" data-head="2" onclick="setQuickHead(2)">2人</span>
+                <span class="chip mini" data-head="3" onclick="setQuickHead(3)">3人</span>
+                <span class="chip mini selected" data-head="4" onclick="setQuickHead(4)">4人</span>
+                <span class="chip mini" data-head="5" onclick="setQuickHead(5)">5人</span>
+                <span class="chip mini" data-head="6" onclick="setQuickHead(6)">6人</span>
+                <span class="chip mini" data-head="7" onclick="setQuickHead(7)">7人</span>
+                <span class="chip mini" data-head="8" onclick="setQuickHead(8)">8人</span>
+                <span class="chip mini" data-head="9" onclick="setQuickHead(9)">9人</span>
+                <span class="chip mini" data-head="10" onclick="setQuickHead(10)">10人</span>
+                <span class="chip mini" data-head="12" onclick="setQuickHead(12)">12人</span>
+                <span class="chip mini" data-head="15" onclick="setQuickHead(15)">15人</span>
+                <span class="chip mini" data-head="custom" onclick="openCustomHead()">自訂…</span>
+              </div>
+              <div class="row-2" style="margin-top:8px;">
+                <div>
+                  <label for="gongPicker" style="font-size:0.85rem;">派出工數</label>
+                  <select id="gongPicker" onchange="onGongPickerChange(); syncQuickGong();">
+                    <option value="0.5">0.5 工</option>
+                    <option value="1">1 工</option>
+                    <option value="1.5">1.5 工</option>
+                    <option value="2">2 工</option>
+                    <option value="2.5">2.5 工</option>
+                    <option value="3">3 工</option>
+                    <option value="3.5">3.5 工</option>
+                    <option value="4" selected>4 工</option>
+                    <option value="5">5 工</option>
+                    <option value="6">6 工</option>
+                    <option value="7">7 工</option>
+                    <option value="8">8 工</option>
+                    <option value="9">9 工</option>
+                    <option value="10">10 工</option>
+                    <option value="12">12 工</option>
+                    <option value="15">15 工</option>
+                    <option value="20">20 工</option>
+                    <option value="30">30 工</option>
+                    <option value="custom">自訂…</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="quickPaidGong" style="font-size:0.85rem;">今天實付幾工</label>
+                  <select id="quickPaidGong" onchange="syncQuickGong()">
+                    <option value="0">0 工（全欠）</option>
+                    <option value="1">1 工</option>
+                    <option value="2">2 工</option>
+                    <option value="3" selected>3 工</option>
+                    <option value="4">4 工</option>
+                    <option value="5">5 工</option>
+                    <option value="6">6 工</option>
+                    <option value="7">7 工</option>
+                    <option value="8">8 工</option>
+                    <option value="9">9 工</option>
+                    <option value="10">10 工</option>
+                    <option value="12">12 工</option>
+                    <option value="15">15 工</option>
+                    <option value="20">20 工</option>
+                    <option value="30">30 工</option>
+                  </select>
+                </div>
+              </div>
+              <div id="customGongWrap" style="display:none; margin-top:8px;">
+                <input type="number" id="customGong" step="0.5" min="0" placeholder="自訂工數（如 18、25、30）" oninput="onCustomGongInput()" />
+              </div>
+            </div>
+            <div class="chip-row" style="margin-top:0;">
+              <span class="chip mini" onclick="setQuickPaidSame()">全付清</span>
+              <span class="chip mini" onclick="setQuickPaidMinus1()">少付1人</span>
+              <span class="chip mini" onclick="setQuickPaidZero()">先欠著</span>
+            </div>
+            <div class="quick-gong-summary" id="quickGongSummary">
+              報價：$4,000/工 × 4工 = $16,000 ｜ 員工應領：$14,000 ｜ 賺：$2,000<br/>
+              實付 3 工（$10,500）｜ 欠 1 工（$3,500）
+            </div>
           </div>
-          <div id="customGongWrap" style="display:none; margin-top:8px;">
-            <input type="number" id="customGong" step="0.5" min="0" placeholder="輸入工數（如 0.5、1.5、6）" />
-          </div>
-        </div>
         </div>
 
         <div id="sqmInputsWrap" style="display:none;">
@@ -658,12 +371,12 @@
 
         <div class="row-2">
           <div class="form-group">
-            <label for="recRate">單工單價（元）</label>
-            <input type="number" id="recRate" step="100" min="0" value="2500" />
-          </div>
-          <div class="form-group">
             <label for="recOt">加班費（選填，元）</label>
             <input type="number" id="recOt" step="100" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="recClientRateView">對外報價單工（自動算）</label>
+            <input type="number" id="recClientRateView" readonly value="4000" />
           </div>
         </div>
 
@@ -672,7 +385,6 @@
           <input type="text" id="recNote" placeholder="例如：二樓浴室打牆、清運、開槽" />
         </div>
 
-        <!-- 折疊區 1：公司／統編／發票 -->
         <details class="fold-card" id="foldInvoice">
           <summary>
             <span>🏢 對方公司與發票（選填）</span>
@@ -699,1301 +411,4 @@
             </div>
             <div class="form-group" id="invoiceNoWrap" style="margin-bottom:0; display:none;">
               <label for="recInvoiceNo">發票號碼</label>
-              <input type="text" id="recInvoiceNo" placeholder="AB-12345678" />
-            </div>
-          </div>
-        </details>
-
-        <!-- 折疊區 2：員工請款與利潤 -->
-        <details class="fold-card" id="foldBilling">
-          <summary>
-            <span>💰 員工請款與利潤（內部）</span>
-            <span class="fold-hint" id="foldBillingSummary">同小計</span>
-          </summary>
-          <div class="row-2">
-            <div class="form-group">
-              <label for="recWorkerCost">員工應領（留空＝同小計）</label>
-              <input type="number" id="recWorkerCost" step="100" min="0" placeholder="例：60000" />
-            </div>
-            <div class="form-group">
-              <label for="recWorkerPaidAmt">累計已付員工</label>
-              <input type="number" id="recWorkerPaidAmt" step="100" min="0" placeholder="例：50000" />
-            </div>
-          </div>
-          <div class="row-2" style="margin-bottom:8px;">
-            <label class="check-pill">
-              <input type="checkbox" id="recWorkerFullPaid" />
-              <span>員工已全額付清</span>
-            </label>
-            <label class="check-pill">
-              <input type="checkbox" id="recClientClaimed" />
-              <span>業主已請款</span>
-            </label>
-          </div>
-          <div style="font-size:0.88rem; font-weight:700; color:var(--text-muted);" id="profitHint">
-            預估利潤：$0 ｜ 待付尾款：$0
-          </div>
-        </details>
-
-        <div class="subtotal-box">
-          <span id="subtotalFormula">1工 × $2,500</span>
-          <span id="subtotalDisplay">$2,500</span>
-        </div>
-
-        <button class="btn-primary" id="saveBtn" onclick="saveRecord()">儲存點工紀錄</button>
-        <button class="btn-secondary" id="cancelEditBtn" style="display:none; margin-top:8px;" onclick="resetForm()">取消編輯</button>
-      </div>
-    </section>
-
-    <!-- TAB 2: 紀錄統計 -->
-    <section id="view-list" class="view">
-      <div class="card">
-        <div class="row-2">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="filterMonth">篩選月份</label>
-            <input type="month" id="filterMonth" />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="filterSite">篩選案場</label>
-            <select id="filterSite">
-              <option value="">全部案場</option>
-            </select>
-          </div>
-        </div>
-        <details class="fold-card" style="margin-top:10px; margin-bottom:0;">
-          <summary>
-            <span>進階請款／發票篩選</span>
-            <span class="fold-hint">點開篩選</span>
-          </summary>
-          <div class="row-2">
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="filterWorkerPaid">員工請款</label>
-              <select id="filterWorkerPaid">
-                <option value="ALL">全部</option>
-                <option value="unpaid">未請款</option>
-                <option value="partial">部分請款</option>
-                <option value="paid">已請款</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="filterClientClaimed">業主請款</label>
-              <select id="filterClientClaimed">
-                <option value="ALL">全部</option>
-                <option value="unclaimed">未請款</option>
-                <option value="claimed">已請款</option>
-              </select>
-            </div>
-          </div>
-          <div class="form-group" style="margin-top:10px; margin-bottom:0;">
-            <label for="filterInvoice">發票狀態</label>
-            <select id="filterInvoice">
-              <option value="ALL">全部</option>
-              <option value="unissued">未開票</option>
-              <option value="issued">已開票</option>
-              <option value="exempt">免開</option>
-            </select>
-          </div>
-        </details>
-        <div style="margin-top:8px; text-align:right;">
-          <button type="button" class="chip" onclick="clearFilters()">清除篩選（顯示全部）</button>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-label">總工數</div>
-          <div class="stat-val" id="statTotalGong">0 工</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">總金額</div>
-          <div class="stat-val" id="statTotalMoney">$0</div>
-        </div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card-sub">
-          <div class="stat-label">待付員工尾款</div>
-          <div class="stat-val" style="font-size:1.15rem; color:var(--danger);" id="statUnpaidWorker">$0</div>
-        </div>
-        <div class="stat-card-sub">
-          <div class="stat-label">未向業主請款</div>
-          <div class="stat-val" style="font-size:1.15rem; color:var(--primary);" id="statUnclaimedClient">$0</div>
-        </div>
-      </div>
-
-      <div class="card" id="workerBreakdownCard" style="display:none;">
-        <div style="font-weight:800; margin-bottom:6px;">各工種統計</div>
-        <div id="workerBreakdownList"></div>
-      </div>
-
-      <div id="recordList"></div>
-    </section>
-
-    <!-- TAB 3: 對帳匯出 -->
-    <section id="view-export" class="view">
-      <div class="card">
-        <label>LINE 文字對帳單（依「紀錄統計」目前篩選條件產生）</label>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn active" id="modeClientBtn" onclick="setExportMode('client')">🏢 業主對帳單</button>
-          <button type="button" class="mode-btn" id="modeWorkerBtn" onclick="setExportMode('worker')">👷 員工請款單</button>
-        </div>
-        <div id="clientTaxWrap" style="margin-bottom:10px;">
-          <label class="check-pill">
-            <input type="checkbox" id="includeTaxChk" onchange="renderReport()" />
-            <span>含稅（+5% 營業稅，自動排除「免開票」）</span>
-          </label>
-        </div>
-        <div id="workerExportWrap" style="display:none; margin-bottom:10px;">
-          <label for="workerPaidOverride" style="font-size:0.9rem;">整批已付員工金額（選填；留空自動加總）</label>
-          <input type="number" id="workerPaidOverride" step="100" min="0" placeholder="例：50000" oninput="renderReport()" />
-        </div>
-        <pre class="report-preview" id="reportPreview"></pre>
-        <button class="btn-primary" onclick="copyReport()">複製文字對帳單（貼到 LINE）</button>
-      </div>
-
-      <div class="card">
-        <label>匯出明細</label>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn-secondary" onclick="exportCSV()">匯出 Excel CSV 檔案</button>
-          <button class="btn-secondary" onclick="exportJSON()">下載 JSON 備份檔</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: 設定管理（獨立分頁，恢復舊版好找程度） -->
-    <section id="view-settings" class="view">
-      <div class="card">
-        <label>⚙️ 常用人員／工種預設單價</label>
-        <div id="defaultWorkersList"></div>
-        <div class="row-2" style="margin-top:10px;">
-          <input type="text" id="newDefWorker" placeholder="工種或姓名" />
-          <input type="number" id="newDefRate" placeholder="預設單價" step="100" />
-        </div>
-        <button class="btn-primary" style="margin-top:10px;" onclick="addDefaultWorker()">新增／更新常用工種</button>
-        <button class="btn-secondary" style="margin-top:8px;" onclick="resetDefaultWorkers()">恢復預設工種清單</button>
-      </div>
-
-      <div class="card">
-        <label>💾 備份與還原</label>
-        <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
-          <button class="btn-secondary" onclick="exportJSON()">下載 JSON 備份檔</button>
-          <label class="btn-secondary" style="text-align:center; margin:0; cursor:pointer;">
-            還原 JSON 備份檔
-            <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
-          </label>
-        </div>
-      </div>
-    </section>
-    <!-- TAB 5: 方數計算（拆除廢棄物方＋打石下方＋案場文字匯出） -->
-    <section id="view-calc" class="view">
-      <div class="card">
-        <label>案場與日期（共用案場清單）</label>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="wasteDate">日期</label>
-            <input type="date" id="wasteDate" />
-          </div>
-          <div class="form-group">
-            <label for="wasteSite">案場名稱</label>
-            <input type="text" id="wasteSite" list="siteList" placeholder="例：永華路打除" />
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label for="wasteNote">備註（選填）</label>
-          <input type="text" id="wasteNote" placeholder="例：二樓浴室打牆、清運前量測" />
-        </div>
-      </div>
-
-      <div class="card">
-        <label>🗑️ 拆除廢棄物「方」計算機</label>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="wasteType">廢棄物類別</label>
-            <select id="wasteType" onchange="syncWasteFactor(); calcWastePreview();">
-              <option value="wood">木作廢棄物</option>
-              <option value="general">一般裝潢拆除</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="wasteFactor">膨脹係數（實方→鬆方）</label>
-            <input type="number" id="wasteFactor" step="0.05" min="0.1" value="1.6" oninput="calcWastePreview()" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="wasteLoadFactor">裝車／安全係數（叫車）</label>
-            <input type="number" id="wasteLoadFactor" step="0.05" min="0.1" value="1.3" oninput="calcWastePreview()" />
-          </div>
-          <div class="form-group">
-            <label for="wasteOverride">實收／覆蓋方數（選填）</label>
-            <input type="number" id="wasteOverride" step="0.1" min="0" placeholder="留空用公式" oninput="calcWastePreview()" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="wasteL">長 (m)</label>
-            <input type="number" id="wasteL" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
-          </div>
-          <div class="form-group">
-            <label for="wasteW">寬 (m)</label>
-            <input type="number" id="wasteW" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="wasteH">高／堆高 (m)</label>
-          <input type="number" id="wasteH" step="0.1" min="0" placeholder="0" oninput="calcWastePreview()" />
-        </div>
-        <div class="subtotal-box">
-          <span id="wasteFormula">鬆方 0.00 (×1.6) ｜ 叫車 ×1.3</span>
-          <span id="wasteResult">0.00 方</span>
-        </div>
-        <button class="btn-primary" onclick="addWasteEntry('waste')">加入廢棄物明細</button>
-      </div>
-
-      <div class="card">
-        <label>🔨 打石下來「方」計算機</label>
-        <div class="form-group">
-          <label for="chipTarget">部位／哪一道牆或地板</label>
-          <input type="text" id="chipTarget" list="chipTargetList" placeholder="例：二樓浴室地板、客廳隔間牆、陽台地坪" />
-          <datalist id="chipTargetList">
-            <option value="地板"></option>
-            <option value="地坪"></option>
-            <option value="隔間牆"></option>
-            <option value="浴室牆面"></option>
-            <option value="浴室地板"></option>
-            <option value="RC牆"></option>
-          </datalist>
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="chipL">長 (m)</label>
-            <input type="number" id="chipL" step="0.1" min="0" placeholder="例：4.5" oninput="calcChipPreview()" />
-          </div>
-          <div class="form-group">
-            <label for="chipW">寬／高 (m)</label>
-            <input type="number" id="chipW" step="0.1" min="0" placeholder="例：3.6" oninput="calcChipPreview()" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="chipDepthCm">厚度 (cm)</label>
-            <input type="number" id="chipDepthCm" step="0.5" min="0" placeholder="例：12" oninput="calcChipPreview()" />
-          </div>
-          <div class="form-group">
-            <label for="chipAreaOut">換算面積 (m²)</label>
-            <input type="number" id="chipAreaOut" step="0.01" readonly placeholder="0.00" />
-          </div>
-        </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label for="chipFactor">膨脹係數（預設 1.4）</label>
-            <input type="number" id="chipFactor" step="0.05" min="0.1" value="1.4" oninput="calcChipPreview()" />
-          </div>
-          <div class="form-group">
-            <label for="chipLoadFactor">裝車／安全係數（預設 1.3）</label>
-            <input type="number" id="chipLoadFactor" step="0.05" min="0.1" value="1.3" oninput="calcChipPreview()" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="chipTrucks">車趟數（選填）</label>
-          <input type="number" id="chipTrucks" step="0.5" min="0" placeholder="例：3.5" />
-        </div>
-        <div class="subtotal-box">
-          <span id="chipFormula">面積 0.00 m² ｜ 鬆方 0.00 ｜ 叫車 ×1.3</span>
-          <span id="chipResult">0.00 方</span>
-        </div>
-        <button class="btn-primary" onclick="addWasteEntry('chip')">加入打石明細</button>
-      </div>
-
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <label style="margin:0;">📋 已記錄方數明細</label>
-          <button type="button" class="chip" onclick="clearWasteEntries()">清空明細</button>
-        </div>
-        <div id="wasteEntryList"></div>
-      </div>
-
-      <div class="card">
-        <label>📤 匯出純文字紀錄</label>
-        <pre class="report-preview" id="wasteReportPreview"></pre>
-        <button class="btn-primary" onclick="copyWasteReport()">複製方數文字（貼到 LINE／記事本）</button>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="add" onclick="switchTab('add')">
-      <span>➕</span>
-      <span>新增點工</span>
-    </button>
-    <button class="nav-btn" data-tab="list" onclick="switchTab('list')">
-      <span>📊</span>
-      <span>紀錄統計</span>
-    </button>
-    <button class="nav-btn" data-tab="export" onclick="switchTab('export')">
-      <span>📤</span>
-      <span>對帳匯出</span>
-    </button>
-    <button class="nav-btn" data-tab="calc" onclick="switchTab('calc')">
-      <span>📐</span>
-      <span>方數計算</span>
-    </button>
-    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <span>⚙️</span>
-      <span>設定管理</span>
-    </button>
-  </nav>
-
-  <script>
-    const STORAGE_KEY = 'eng_attendance_records_v2';
-    const WORKERS_KEY = 'eng_attendance_workers_v2';
-    const THEME_KEY = 'eng_attendance_theme_v2';
-
-    const DEFAULT_WORKERS = [
-      { name: '打石工', rate: 3000 },
-      { name: '粗工', rate: 2000 },
-      { name: '水電', rate: 3500 },
-      { name: '泥作', rate: 3200 }
-    ];
-
-    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-    let workers = JSON.parse(localStorage.getItem(WORKERS_KEY) || 'null') || DEFAULT_WORKERS.slice();
-    let selectedGong = 1;
-    let calcMode = 'gong';
-    let exportMode = 'client';
-    let themes = ['light', 'dark', 'sun'];
-    let currentThemeIdx = Math.max(0, themes.indexOf(localStorage.getItem(THEME_KEY) || 'light'));
-
-    function applyTheme() {
-      const t = themes[currentThemeIdx];
-      document.documentElement.setAttribute('data-theme', t === 'light' ? '' : t);
-      const btn = document.getElementById('themeToggle');
-      btn.textContent = t === 'light' ? '🌞 淺色' : (t === 'dark' ? '🌙 深色' : '⚡ 高對比');
-      localStorage.setItem(THEME_KEY, t);
-    }
-
-    function cycleTheme() {
-      currentThemeIdx = (currentThemeIdx + 1) % themes.length;
-      applyTheme();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function getTodayStr() {
-      const d = new Date();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${d.getFullYear()}-${m}-${day}`;
-    }
-
-    function fmtNum(n) {
-      return Number(n || 0).toLocaleString('zh-TW');
-    }
-
-    function getGongValue(r) {
-      return Number(r.gong !== undefined ? r.gong : (r.days || 0));
-    }
-
-    function setCalcMode(mode) {
-      calcMode = mode;
-      document.querySelectorAll('#calcModeSwitch .mode-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-      });
-      document.getElementById('gongInputsWrap').style.display = mode === 'gong' ? 'block' : 'none';
-      document.getElementById('sqmInputsWrap').style.display = mode === 'sqm' ? 'block' : 'none';
-      const rateLabel = document.querySelector('label[for="recRate"]');
-      if (rateLabel) {
-        rateLabel.textContent = mode === 'sqm' ? '備用單工單價（元）' : '單工單價（元）';
-      }
-      updateSubtotalPreview();
-    }
-
-    function getAreaSqm(r) {
-      return Number(r.areaSqm || 0);
-    }
-
-    function getAreaRate(r) {
-      return Number(r.areaRate || 0);
-    }
-
-    function getCalcSubtotal(mode, gong, rate, sqm, areaRate, ot) {
-      if (mode === 'sqm') {
-        return Math.round(Number(sqm || 0) * Number(areaRate || 0) + Number(ot || 0));
-      }
-      return getSubtotal(gong, rate, ot);
-    }
-
-    function getCurrentFormSubtotal() {
-      const rate = Number(document.getElementById('recRate').value || 0);
-      const ot = Number(document.getElementById('recOt').value || 0);
-      const sqm = Number(document.getElementById('recAreaSqm').value || 0);
-      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
-      return getCalcSubtotal(calcMode, selectedGong, rate, sqm, areaRate, ot);
-    }
-
-    function getSubtotal(gong, rate, ot) {
-      return Math.round(Number(gong || 0) * Number(rate || 0) + Number(ot || 0));
-    }
-
-    function getInvoiceLabel(st) {
-      if (st === 'issued') return '已開票';
-      if (st === 'exempt') return '免開票';
-      return '未開票';
-    }
-
-    function getWorkerCost(r) {
-      if (r.workerCost !== undefined && r.workerCost !== null && r.workerCost !== '' && !isNaN(Number(r.workerCost))) {
-        return Math.round(Number(r.workerCost));
-      }
-      return Math.round(Number(r.total || 0));
-    }
-
-    function getWorkerPaidAmt(r) {
-      const cost = getWorkerCost(r);
-      if (r.workerPaidAmt !== undefined && r.workerPaidAmt !== null && r.workerPaidAmt !== '' && !isNaN(Number(r.workerPaidAmt))) {
-        return Math.max(0, Math.round(Number(r.workerPaidAmt)));
-      }
-      return r.workerPaid ? cost : 0;
-    }
-
-    function getWorkerStatus(r) {
-      const cost = getWorkerCost(r);
-      const paid = getWorkerPaidAmt(r);
-      if (cost > 0 && paid >= cost) return 'paid';
-      if (paid > 0 && paid < cost) return 'partial';
-      return r.workerPaid ? 'paid' : 'unpaid';
-    }
-
-    function getWorkerStatusLabel(r) {
-      const s = getWorkerStatus(r);
-      if (s === 'paid') return '已請款';
-      if (s === 'partial') return '部分請款';
-      return '未請款';
-    }
-
-    function syncInvoiceUI() {
-      const st = document.getElementById('recInvoiceStatus').value;
-      document.getElementById('invoiceNoWrap').style.display = st === 'issued' ? 'block' : 'none';
-    }
-
-    function updateFoldHints() {
-      const comp = document.getElementById('recCompany').value.trim();
-      const invSt = document.getElementById('recInvoiceStatus').value;
-      const invNo = document.getElementById('recInvoiceNo').value.trim();
-      const invHint = comp || invNo || invSt !== 'unissued'
-        ? `${comp || '未填公司'}・${getInvoiceLabel(invSt)}`
-        : '未填';
-      document.getElementById('foldInvoiceSummary').textContent = invHint;
-
-      const rate = Number(document.getElementById('recRate').value || 0);
-      const ot = Number(document.getElementById('recOt').value || 0);
-      const clientTotal = getCurrentFormSubtotal();
-      const rawCost = document.getElementById('recWorkerCost').value.trim();
-      const cost = rawCost !== '' && !isNaN(Number(rawCost)) ? Math.round(Number(rawCost)) : clientTotal;
-      const rawPaid = document.getElementById('recWorkerPaidAmt').value.trim();
-      const fullChk = document.getElementById('recWorkerFullPaid').checked;
-      const paid = rawPaid !== '' && !isNaN(Number(rawPaid)) ? Math.max(0, Math.round(Number(rawPaid))) : (fullChk ? cost : 0);
-      const profit = clientTotal - cost;
-      const balance = Math.max(0, cost - paid);
-
-      document.getElementById('profitHint').textContent =
-        `預估利潤：$${fmtNum(profit)} ｜ 待付尾款：$${fmtNum(balance)}`;
-      document.getElementById('foldBillingSummary').textContent =
-        rawCost !== '' || paid > 0 ? `應領$${fmtNum(cost)}・剩$${fmtNum(balance)}` : '同小計';
-    }
-
-    function updateSubtotalPreview() {
-      const rate = Number(document.getElementById('recRate').value || 0);
-      const ot = Number(document.getElementById('recOt').value || 0);
-      const sqm = Number(document.getElementById('recAreaSqm').value || 0);
-      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
-      const total = getCalcSubtotal(calcMode, selectedGong, rate, sqm, areaRate, ot);
-      let formula = calcMode === 'sqm'
-        ? `${sqm} m² × $${fmtNum(areaRate)}`
-        : `${selectedGong}工 × $${fmtNum(rate)}`;
-      if (ot > 0) formula += ` + 加班 $${fmtNum(ot)}`;
-      document.getElementById('subtotalFormula').textContent = formula;
-      document.getElementById('subtotalDisplay').textContent = `$${fmtNum(total)}`;
-      updateFoldHints();
-    }
-
-    function initGongButtons() {
-      const btns = document.querySelectorAll('.gong-btn');
-      const customWrap = document.getElementById('customGongWrap');
-      const customInput = document.getElementById('customGong');
-
-      btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          btns.forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          const v = btn.dataset.val;
-          if (v === 'custom') {
-            customWrap.style.display = 'block';
-            selectedGong = Number(customInput.value || 1);
-            customInput.focus();
-          } else {
-            customWrap.style.display = 'none';
-            selectedGong = Number(v);
-          }
-          updateSubtotalPreview();
-        });
-      });
-
-      customInput.addEventListener('input', () => {
-        selectedGong = Number(customInput.value || 0);
-        updateSubtotalPreview();
-      });
-    }
-
-    function refreshSuggestions() {
-      const sites = [...new Set(records.map(r => r.site).filter(Boolean))];
-      document.getElementById('siteList').innerHTML = sites.map(s => `<option value="${s}"></option>`).join('');
-      document.getElementById('siteChips').innerHTML = sites.slice(0, 6).map(s =>
-        `<span class="chip" onclick="document.getElementById('recSite').value='${s.replace(/'/g, "\\'")}'">${s}</span>`
-      ).join('');
-
-      document.getElementById('workerList').innerHTML = workers.map(w => `<option value="${w.name}"></option>`).join('');
-      document.getElementById('workerChips').innerHTML = workers.map(w =>
-        `<span class="chip" onclick="selectWorkerChip('${w.name.replace(/'/g, "\\'")}', ${w.rate})">${w.name} ($${fmtNum(w.rate)})</span>`
-      ).join('');
-
-      const filterSite = document.getElementById('filterSite');
-      const prevSite = filterSite.value;
-      filterSite.innerHTML = `<option value="">全部案場</option>` + sites.map(s => `<option value="${s}">${s}</option>`).join('');
-      if (sites.includes(prevSite)) filterSite.value = prevSite;
-
-      const defList = document.getElementById('defaultWorkersList');
-      defList.innerHTML = workers.length
-        ? workers.map((w, idx) => `
-            <div class="worker-row">
-              <span><strong>${w.name}</strong> — $${fmtNum(w.rate)} / 工</span>
-              <button class="btn-danger" onclick="removeDefaultWorker(${idx})">刪除</button>
-            </div>
-          `).join('')
-        : `<div style="color:var(--text-muted); padding:8px 0;">尚無常用工種</div>`;
-    }
-
-    function selectWorkerChip(name, rate) {
-      document.getElementById('recWorker').value = name;
-      document.getElementById('recRate').value = rate;
-      updateSubtotalPreview();
-    }
-
-    function addDefaultWorker() {
-      const name = document.getElementById('newDefWorker').value.trim();
-      const rate = Number(document.getElementById('newDefRate').value || 0);
-      if (!name || rate <= 0) {
-        showToast('請輸入工種名稱與單價');
-        return;
-      }
-      const existing = workers.find(w => w.name === name);
-      if (existing) existing.rate = rate;
-      else workers.push({ name, rate });
-      localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-      document.getElementById('newDefWorker').value = '';
-      document.getElementById('newDefRate').value = '';
-      refreshSuggestions();
-      showToast('已更新常用工種');
-    }
-
-    function removeDefaultWorker(idx) {
-      workers.splice(idx, 1);
-      localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-      refreshSuggestions();
-    }
-
-    function resetDefaultWorkers() {
-      workers = DEFAULT_WORKERS.slice();
-      localStorage.setItem(WORKERS_KEY, JSON.stringify(workers));
-      refreshSuggestions();
-      showToast('已恢復預設工種');
-    }
-
-    function saveRecord() {
-      const editId = document.getElementById('editId').value;
-      const date = document.getElementById('recDate').value;
-      const site = document.getElementById('recSite').value.trim();
-      const worker = document.getElementById('recWorker').value.trim();
-      const rate = Number(document.getElementById('recRate').value || 0);
-      const ot = Number(document.getElementById('recOt').value || 0);
-      const note = document.getElementById('recNote').value.trim();
-
-      const company = document.getElementById('recCompany').value.trim();
-      const taxId = document.getElementById('recTaxId').value.replace(/\D/g, '').slice(0, 8);
-      const invoiceStatus = document.getElementById('recInvoiceStatus').value || 'unissued';
-      const invoiceNo = invoiceStatus === 'issued' ? document.getElementById('recInvoiceNo').value.trim().toUpperCase() : '';
-      const clientClaimed = document.getElementById('recClientClaimed').checked;
-
-      const areaSqm = Number(document.getElementById('recAreaSqm').value || 0);
-      const areaRate = Number(document.getElementById('recAreaRate').value || 0);
-      const total = getCalcSubtotal(calcMode, selectedGong, rate, areaSqm, areaRate, ot);
-      const rawCost = document.getElementById('recWorkerCost').value.trim();
-      const workerCost = rawCost !== '' && !isNaN(Number(rawCost)) ? Math.round(Number(rawCost)) : null;
-      const effCost = workerCost !== null ? workerCost : total;
-      const rawPaid = document.getElementById('recWorkerPaidAmt').value.trim();
-      const fullChk = document.getElementById('recWorkerFullPaid').checked;
-      const workerPaidAmt = rawPaid !== '' && !isNaN(Number(rawPaid)) ? Math.max(0, Math.round(Number(rawPaid))) : (fullChk ? effCost : 0);
-      const workerPaid = effCost > 0 ? workerPaidAmt >= effCost : fullChk;
-
-      if (!date || !site || !worker) {
-        showToast('請填寫日期、案場與工種');
-        return;
-      }
-      if (calcMode === 'sqm') {
-        if (areaSqm <= 0 || areaRate <= 0) {
-          showToast('平方計價需輸入大於 0 的平方數與單價');
-          return;
-        }
-      } else if (selectedGong <= 0) {
-        showToast('工數必須大於 0');
-        return;
-      }
-
-      const rec = {
-        id: editId || String(Date.now()),
-        date, site, worker,
-        calcMode,
-        gong: calcMode === 'sqm' ? 0 : selectedGong,
-        rate,
-        areaSqm: calcMode === 'sqm' ? areaSqm : 0,
-        areaRate: calcMode === 'sqm' ? areaRate : 0,
-        ot, note,
-        company, taxId, invoiceStatus, invoiceNo,
-        workerCost, workerPaidAmt, workerPaid, clientClaimed, total
-      };
-
-      if (editId) {
-        const i = records.findIndex(r => r.id === editId);
-        if (i > -1) records[i] = rec;
-        showToast('已更新紀錄');
-      } else {
-        records.push(rec);
-        showToast('已新增點工紀錄');
-      }
-
-      records.sort((a, b) => b.date.localeCompare(a.date));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      refreshSuggestions();
-      resetForm();
-      renderList();
-      renderReport();
-    }
-
-    function resetForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('recDate').value = getTodayStr();
-      document.getElementById('recOt').value = '0';
-      document.getElementById('recNote').value = '';
-      document.getElementById('recAreaSqm').value = '';
-      document.getElementById('recAreaRate').value = '1200';
-      setCalcMode('gong');
-      document.getElementById('recCompany').value = '';
-      document.getElementById('recTaxId').value = '';
-      document.getElementById('recInvoiceStatus').value = 'unissued';
-      document.getElementById('recInvoiceNo').value = '';
-      document.getElementById('recWorkerCost').value = '';
-      document.getElementById('recWorkerPaidAmt').value = '';
-      document.getElementById('recWorkerFullPaid').checked = false;
-      document.getElementById('recClientClaimed').checked = false;
-      document.getElementById('foldInvoice').open = false;
-      document.getElementById('foldBilling').open = false;
-      syncInvoiceUI();
-      document.getElementById('saveBtn').textContent = '儲存點工紀錄';
-      document.getElementById('cancelEditBtn').style.display = 'none';
-      selectedGong = 1;
-      document.querySelectorAll('.gong-btn').forEach(b => b.classList.toggle('selected', b.dataset.val === '1'));
-      document.getElementById('customGongWrap').style.display = 'none';
-      updateSubtotalPreview();
-    }
-
-    function editRecord(id) {
-      const r = records.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById('editId').value = r.id;
-      document.getElementById('recDate').value = r.date;
-      document.getElementById('recSite').value = r.site;
-      document.getElementById('recWorker').value = r.worker;
-      document.getElementById('recRate').value = r.rate;
-      document.getElementById('recOt').value = r.ot || 0;
-      document.getElementById('recNote').value = r.note || '';
-
-      document.getElementById('recCompany').value = r.company || '';
-      document.getElementById('recTaxId').value = r.taxId || '';
-      document.getElementById('recInvoiceStatus').value = r.invoiceStatus || 'unissued';
-      document.getElementById('recInvoiceNo').value = r.invoiceNo || '';
-      document.getElementById('recWorkerCost').value = (r.workerCost !== undefined && r.workerCost !== null) ? r.workerCost : '';
-      document.getElementById('recWorkerPaidAmt').value = (r.workerPaidAmt !== undefined && r.workerPaidAmt !== null) ? r.workerPaidAmt : (r.workerPaid ? getWorkerCost(r) : '');
-      document.getElementById('recWorkerFullPaid').checked = getWorkerStatus(r) === 'paid';
-      document.getElementById('recClientClaimed').checked = Boolean(r.clientClaimed);
-      syncInvoiceUI();
-
-      if (r.company || r.taxId || r.invoiceNo || (r.invoiceStatus && r.invoiceStatus !== 'unissued')) {
-        document.getElementById('foldInvoice').open = true;
-      }
-      if ((r.workerCost !== undefined && r.workerCost !== null) || getWorkerPaidAmt(r) > 0 || r.clientClaimed) {
-        document.getElementById('foldBilling').open = true;
-      }
-
-      const mode = r.calcMode || (getAreaSqm(r) > 0 ? 'sqm' : 'gong');
-      document.getElementById('recAreaSqm').value = getAreaSqm(r) || '';
-      document.getElementById('recAreaRate').value = getAreaRate(r) || 1200;
-      setCalcMode(mode);
-      const g = getGongValue(r);
-      selectedGong = g || 1;
-      const preset = ['1', '2', '3', '4', '5'].includes(String(g));
-      document.querySelectorAll('.gong-btn').forEach(b => {
-        b.classList.toggle('selected', preset ? b.dataset.val === String(g) : b.dataset.val === 'custom');
-      });
-      if (!preset) {
-        document.getElementById('customGongWrap').style.display = 'block';
-        document.getElementById('customGong').value = g;
-      } else {
-        document.getElementById('customGongWrap').style.display = 'none';
-      }
-
-      document.getElementById('saveBtn').textContent = '更新這筆紀錄';
-      document.getElementById('cancelEditBtn').style.display = 'block';
-      updateSubtotalPreview();
-      switchTab('add');
-    }
-
-    function deleteRecord(id) {
-      if (!confirm('確定要刪除這筆點工紀錄嗎？')) return;
-      records = records.filter(r => r.id !== id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      refreshSuggestions();
-      renderList();
-      renderReport();
-      showToast('已刪除');
-    }
-
-    function getFilteredRecords() {
-      const m = document.getElementById('filterMonth').value;
-      const s = document.getElementById('filterSite').value;
-      const wp = document.getElementById('filterWorkerPaid').value;
-      const cc = document.getElementById('filterClientClaimed').value;
-      const inv = document.getElementById('filterInvoice').value;
-      return records.filter(r => {
-        if (m && !r.date.startsWith(m)) return false;
-        if (s && r.site !== s) return false;
-        if (wp !== 'ALL' && getWorkerStatus(r) !== wp) return false;
-        if (cc !== 'ALL' && (cc === 'claimed' ? !r.clientClaimed : Boolean(r.clientClaimed))) return false;
-        if (inv !== 'ALL' && (r.invoiceStatus || 'unissued') !== inv) return false;
-        return true;
-      });
-    }
-
-    function clearFilters() {
-      document.getElementById('filterMonth').value = '';
-      document.getElementById('filterSite').value = '';
-      document.getElementById('filterWorkerPaid').value = 'ALL';
-      document.getElementById('filterClientClaimed').value = 'ALL';
-      document.getElementById('filterInvoice').value = 'ALL';
-      renderList();
-      renderReport();
-    }
-
-    function toggleWorkerPaid(id) {
-      const r = records.find(x => x.id === id);
-      if (!r) return;
-      if (getWorkerStatus(r) === 'paid') {
-        r.workerPaid = false;
-        r.workerPaidAmt = 0;
-        showToast('已改為：員工未請款');
-      } else {
-        r.workerPaid = true;
-        r.workerPaidAmt = getWorkerCost(r);
-        showToast('已標記：員工已請款');
-      }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      renderList();
-      renderReport();
-    }
-
-    function toggleClientClaimed(id) {
-      const r = records.find(x => x.id === id);
-      if (!r) return;
-      r.clientClaimed = !r.clientClaimed;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-      renderList();
-      renderReport();
-      showToast(r.clientClaimed ? '已標記：業主已請款' : '已改為：業主未請款');
-    }
-
-    function renderList() {
-      const filtered = getFilteredRecords();
-      let totalGong = 0;
-      let totalMoney = 0;
-      const byWorker = {};
-
-      let totalSqm = 0;
-      filtered.forEach(r => {
-        const g = getGongValue(r);
-        const sqm = getAreaSqm(r);
-        totalGong += g;
-        totalSqm += sqm;
-        totalMoney += Number(r.total || 0);
-        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, sqm: 0, money: 0 };
-        byWorker[r.worker].gong += g;
-        byWorker[r.worker].sqm += sqm;
-        byWorker[r.worker].money += Number(r.total || 0);
-      });
-
-      document.getElementById('statTotalGong').textContent = totalSqm > 0
-        ? `${totalGong} 工 / ${Number(totalSqm.toFixed(2))} m²`
-        : `${totalGong} 工`;
-      document.getElementById('statTotalMoney').textContent = `$${fmtNum(totalMoney)}`;
-      const unpaidWorkerSum = filtered.reduce((acc, r) => acc + Math.max(0, getWorkerCost(r) - getWorkerPaidAmt(r)), 0);
-      const unclaimedClientSum = filtered.filter(r => !r.clientClaimed).reduce((acc, r) => acc + Number(r.total || 0), 0);
-      document.getElementById('statUnpaidWorker').textContent = `$${fmtNum(unpaidWorkerSum)}`;
-      document.getElementById('statUnclaimedClient').textContent = `$${fmtNum(unclaimedClientSum)}`;
-
-      const bdCard = document.getElementById('workerBreakdownCard');
-      const wKeys = Object.keys(byWorker);
-      if (wKeys.length > 0) {
-        bdCard.style.display = 'block';
-        document.getElementById('workerBreakdownList').innerHTML = wKeys.map(k => `
-          <div class="breakdown-row">
-            <span>${k}</span>
-            <span>${byWorker[k].gong} 工${byWorker[k].sqm > 0 ? ` / ${Number(byWorker[k].sqm.toFixed(2))} m²` : ''} / $${fmtNum(byWorker[k].money)}</span>
-          </div>
-        `).join('');
-      } else {
-        bdCard.style.display = 'none';
-      }
-
-      const listEl = document.getElementById('recordList');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-weight:700;">目前沒有符合條件的紀錄</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(r => {
-        const g = getGongValue(r);
-        const sqm = getAreaSqm(r);
-        const isSqm = (r.calcMode === 'sqm') || (sqm > 0 && g === 0);
-        const unitText = isSqm
-          ? `${sqm} m² × $${fmtNum(getAreaRate(r) || r.rate)}`
-          : `${g}工 × $${fmtNum(r.rate)}`;
-        const otText = r.ot > 0 ? ` + 加班 $${fmtNum(r.ot)}` : '';
-        const st = getWorkerStatus(r);
-        const paid = getWorkerPaidAmt(r);
-        const bal = Math.max(0, getWorkerCost(r) - paid);
-        return `
-          <div class="record-item">
-            <div class="record-top">
-              <div>
-                <div class="record-site">${r.site}</div>
-                <div class="record-meta">${r.date} ｜ ${r.worker} ｜ ${unitText}${otText}</div>
-              </div>
-              <div class="record-amount">$${fmtNum(r.total)}</div>
-            </div>
-            <div class="pill-row">
-              <button type="button" class="pill ${st === 'paid' ? 'ok' : (st === 'partial' ? 'warn' : 'bad')}" onclick="toggleWorkerPaid('${r.id}')">
-                員工${getWorkerStatusLabel(r)}${st === 'partial' ? ` 剩$${fmtNum(bal)}` : ''}
-              </button>
-              <button type="button" class="pill ${r.clientClaimed ? 'ok' : 'warn'}" onclick="toggleClientClaimed('${r.id}')">
-                業主${r.clientClaimed ? '已請款' : '未請款'}
-              </button>
-              <span class="pill">${getInvoiceLabel(r.invoiceStatus)}${r.company ? `・${r.company}` : ''}</span>
-            </div>
-            ${r.note ? `<div class="record-note">${r.note}</div>` : ''}
-            <div class="record-actions">
-              <button class="btn-edit" onclick="editRecord('${r.id}')">編輯</button>
-              <button class="btn-danger" onclick="deleteRecord('${r.id}')">刪除</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setExportMode(mode) {
-      exportMode = mode;
-      document.getElementById('modeClientBtn').classList.toggle('active', mode === 'client');
-      document.getElementById('modeWorkerBtn').classList.toggle('active', mode === 'worker');
-      document.getElementById('clientTaxWrap').style.display = mode === 'client' ? 'block' : 'none';
-      document.getElementById('workerExportWrap').style.display = mode === 'worker' ? 'block' : 'none';
-      renderReport();
-    }
-
-    function buildReportText() {
-      const filtered = getFilteredRecords();
-      if (filtered.length === 0) return '目前沒有符合篩選條件的點工紀錄。';
-
-      const m = document.getElementById('filterMonth').value || '全部月份';
-      const s = document.getElementById('filterSite').value || '全部案場';
-
-      if (exportMode === 'worker') {
-        const lines = ['【員工請款對帳單】', `期間：${m}`, `案場：${s}`, '--------------------'];
-        let totalGong = 0, totalCost = 0, totalPaid = 0;
-        filtered.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
-          const g = getGongValue(r);
-          const cost = getWorkerCost(r);
-          totalGong += g;
-          totalCost += cost;
-          totalPaid += getWorkerPaidAmt(r);
-          const noteStr = r.note ? ` (${r.note})` : '';
-          lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} ${g}工 應領$${fmtNum(cost)}${noteStr}`);
-        });
-        const overrideRaw = document.getElementById('workerPaidOverride').value.trim();
-        if (overrideRaw !== '' && !isNaN(Number(overrideRaw))) {
-          totalPaid = Math.max(0, Math.round(Number(overrideRaw)));
-        }
-        const bal = Math.max(0, totalCost - totalPaid);
-        lines.push('--------------------');
-        lines.push(`總工數：${totalGong}工`);
-        lines.push(`應領總額：$${fmtNum(totalCost)}`);
-        lines.push(`累計已付：$${fmtNum(totalPaid)}`);
-        lines.push(`剩餘尾款：$${fmtNum(bal)}`);
-        return lines.join('\n');
-      }
-
-      const lines = ['【工程點工對帳單】', `期間：${m}`, `案場：${s}`];
-      const firstComp = filtered.find(r => r.company);
-      if (firstComp) lines.push(`對方公司：${firstComp.company}${firstComp.taxId ? `（統編：${firstComp.taxId}）` : ''}`);
-      lines.push('--------------------');
-
-      let totalGong = 0, totalSqm = 0, totalMoney = 0, taxableMoney = 0;
-      const byWorker = {};
-      filtered.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => {
-        const g = getGongValue(r);
-        const sqm = getAreaSqm(r);
-        const isSqm = (r.calcMode === 'sqm') || (sqm > 0 && g === 0);
-        const amt = Number(r.total || 0);
-        totalGong += g;
-        totalSqm += sqm;
-        totalMoney += amt;
-        if ((r.invoiceStatus || 'unissued') !== 'exempt') taxableMoney += amt;
-        if (!byWorker[r.worker]) byWorker[r.worker] = { gong: 0, sqm: 0, money: 0 };
-        byWorker[r.worker].gong += g;
-        byWorker[r.worker].sqm += sqm;
-        byWorker[r.worker].money += amt;
-        const otStr = r.ot > 0 ? ` 加班:$${fmtNum(r.ot)}` : '';
-        const invStr = r.invoiceStatus === 'exempt' ? ' [免開票]' : (r.invoiceNo ? ` [發票:${r.invoiceNo}]` : '');
-        const noteStr = r.note ? ` (${r.note})` : '';
-        const qtyStr = isSqm ? `單價:$${fmtNum(getAreaRate(r) || r.rate)}/m² / ${sqm} m²` : `單價:$${fmtNum(r.rate)} / ${g}工`;
-        lines.push(`${r.date.slice(5)} ${r.site} ${r.worker} ${qtyStr}${otStr} 共$${fmtNum(amt)}${invStr}${noteStr}`);
-      });
-      lines.push('--------------------');
-      lines.push('【各工種合計】');
-      Object.keys(byWorker).forEach(k => {
-        const sqmPart = byWorker[k].sqm > 0 ? ` / ${Number(byWorker[k].sqm.toFixed(2))} m²` : '';
-        lines.push(`${k}：${byWorker[k].gong}工${sqmPart} / $${fmtNum(byWorker[k].money)}`);
-      });
-      lines.push('--------------------');
-      lines.push(totalSqm > 0 ? `總工數：${totalGong}工（另計面積：${Number(totalSqm.toFixed(2))} m²）` : `總工數：${totalGong}工`);
-      if (document.getElementById('includeTaxChk').checked) {
-        const tax = Math.round(taxableMoney * 0.05);
-        lines.push(`小計（未稅）：$${fmtNum(totalMoney)}`);
-        lines.push(`營業稅（5%）：$${fmtNum(tax)}`);
-        lines.push(`總金額（含稅）：$${fmtNum(totalMoney + tax)}`);
-      } else {
-        lines.push(`總金額：$${fmtNum(totalMoney)}`);
-      }
-      return lines.join('\n');
-    }
-
-    function renderReport() {
-      document.getElementById('reportPreview').textContent = buildReportText();
-    }
-
-    function copyReport() {
-      const txt = buildReportText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast('已複製，可直接貼到 LINE'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('已複製，可直接貼到 LINE');
-      }
-    }
-
-    function exportCSV() {
-      const filtered = getFilteredRecords();
-      if (filtered.length === 0) { showToast('沒有可匯出的資料'); return; }
-      const header = ['日期', '案場', '對方公司', '統一編號', '人員／工種', '計價方式', '工數', '單價', '平方數(m²)', '平方單價', '加班費', '業主小計', '員工應領', '員工已付', '待付尾款', '預估利潤', '員工狀態', '業主已請款', '發票狀態', '發票號碼', '備註'];
-      const rows = filtered.map(r => [
-        r.date,
-        `"${(r.site || '').replace(/"/g, '""')}"`,
-        `"${(r.company || '').replace(/"/g, '""')}"`,
-        r.taxId || '',
-        `"${(r.worker || '').replace(/"/g, '""')}"`,
-        (r.calcMode === 'sqm' || (getAreaSqm(r) > 0 && getGongValue(r) === 0)) ? '平方' : '點工',
-        getGongValue(r), r.rate, getAreaSqm(r), getAreaRate(r), r.ot || 0, r.total,
-        getWorkerCost(r), getWorkerPaidAmt(r),
-        Math.max(0, getWorkerCost(r) - getWorkerPaidAmt(r)),
-        Number(r.total || 0) - getWorkerCost(r),
-        getWorkerStatusLabel(r), r.clientClaimed ? '是' : '否',
-        getInvoiceLabel(r.invoiceStatus), r.invoiceNo || '',
-        `"${(r.note || '').replace(/"/g, '""')}"`
-      ].join(','));
-      downloadFile('\uFEFF' + [header.join(','), ...rows].join('\n'), `工程點工明細_${getTodayStr()}.csv`, 'text/csv;charset=utf-8;');
-    }
-
-    function exportJSON() {
-      const payload = JSON.stringify({ records, workers, exportedAt: new Date().toISOString() }, null, 2);
-      downloadFile(payload, `工程點工備份_${getTodayStr()}.json`, 'application/json');
-    }
-
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.records)) { records = data.records; localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
-          if (Array.isArray(data.workers)) { workers = data.workers; localStorage.setItem(WORKERS_KEY, JSON.stringify(workers)); }
-          refreshSuggestions(); renderList(); renderReport();
-          showToast('備份還原成功');
-        } catch (err) { showToast('檔案格式錯誤'); }
-      };
-      reader.readAsText(file);
-    }
-
-    function downloadFile(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    const WASTE_KEY = 'eng_attendance_waste_v1';
-    let wasteEntries = JSON.parse(localStorage.getItem(WASTE_KEY) || '[]');
-
-    function syncWasteFactor() {
-      const t = document.getElementById('wasteType').value;
-      const f = document.getElementById('wasteFactor');
-      const lf = document.getElementById('wasteLoadFactor');
-      if (t === 'wood') { f.value = '1.6'; lf.value = '1.3'; }
-      else { f.value = '1.2'; lf.value = '1.3'; }
-    }
-
-    function calcWastePreview() {
-      const l = Number(document.getElementById('wasteL').value || 0);
-      const w = Number(document.getElementById('wasteW').value || 0);
-      const h = Number(document.getElementById('wasteH').value || 0);
-      const factor = Number(document.getElementById('wasteFactor').value || 1);
-      const loadFactor = Number(document.getElementById('wasteLoadFactor').value || 1);
-      const overrideVal = document.getElementById('wasteOverride').value.trim();
-      const base = l * w * h;
-      const loose = base * factor;
-      const haul = overrideVal !== '' && !isNaN(Number(overrideVal)) ? Number(overrideVal) : loose * loadFactor;
-      const effLoose = overrideVal !== '' && !isNaN(Number(overrideVal)) ? haul : loose;
-      document.getElementById('wasteFormula').textContent = overrideVal !== ''
-        ? `實收覆蓋`
-        : `鬆方 ${loose.toFixed(2)} (×${factor}) ｜ 叫車 ×${loadFactor}`;
-      document.getElementById('wasteResult').textContent = `${haul.toFixed(2)} 方`;
-      return { base, loose: effLoose, haul, factor, loadFactor, isOverride: overrideVal !== '' };
-    }
-
-    let chipMode = 'area';
-
-    function setChipMode(mode) {
-      chipMode = mode;
-      document.querySelectorAll('#chipModeSwitch .mode-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.mode === mode);
-      });
-      document.getElementById('chipAreaWrap').style.display = mode === 'area' ? 'block' : 'none';
-      document.getElementById('chipLwhWrap').style.display = mode === 'lwh' ? 'block' : 'none';
-      calcChipPreview();
-    }
-
-    function calcChipPreview() {
-      const l = Number(document.getElementById('chipL').value || 0);
-      const w = Number(document.getElementById('chipW').value || 0);
-      const area = l * w;
-      const depthCm = Number(document.getElementById('chipDepthCm').value || 0);
-      const factor = Number(document.getElementById('chipFactor').value || 1);
-      const loadFactor = Number(document.getElementById('chipLoadFactor').value || 1);
-      const base = area * (depthCm / 100);
-      const loose = base * factor;
-      const haul = loose * loadFactor;
-      const areaEl = document.getElementById('chipAreaOut');
-      if (areaEl) areaEl.value = area > 0 ? area.toFixed(2) : '';
-      document.getElementById('chipFormula').textContent = `面積 ${area.toFixed(2)} m² ｜ 鬆方 ${loose.toFixed(2)} (×${factor}) ｜ 叫車 ×${loadFactor}`;
-      document.getElementById('chipResult').textContent = `${haul.toFixed(2)} 方`;
-      return { l, w, area, base, loose, haul, factor, loadFactor };
-    }
-
-    function addWasteEntry(kind) {
-      const site = document.getElementById('wasteSite').value.trim() || '未命名案場';
-      const date = document.getElementById('wasteDate').value || getTodayStr();
-      const note = document.getElementById('wasteNote').value.trim();
-      let item;
-
-      if (kind === 'waste') {
-        const typeKey = document.getElementById('wasteType').value;
-        const typeLabel = typeKey === 'wood' ? '木作廢棄物' : '一般裝潢拆除';
-        const res = calcWastePreview();
-        if (res.haul <= 0) { showToast('請輸入大於 0 的尺寸或方數'); return; }
-        const l = Number(document.getElementById('wasteL').value || 0);
-        const w = Number(document.getElementById('wasteW').value || 0);
-        const h = Number(document.getElementById('wasteH').value || 0);
-        item = {
-          id: String(Date.now()),
-          kind: 'waste',
-          date, site, note,
-          category: typeLabel,
-          loose: Number(res.loose.toFixed(2)),
-          volume: Number(res.haul.toFixed(2)),
-          detail: res.isOverride
-            ? `實收覆蓋 ${res.haul.toFixed(2)} 方`
-            : `${l}×${w}×${h}m，膨脹×${res.factor}＝鬆方${res.loose.toFixed(2)}，裝車×${res.loadFactor}`
-        };
-      } else {
-        const res = calcChipPreview();
-        if (res.haul <= 0) { showToast('請輸入長、寬與厚度'); return; }
-        const target = (document.getElementById('chipTarget').value || '').trim();
-        const depthCm = Number(document.getElementById('chipDepthCm').value || 0);
-        const trucks = document.getElementById('chipTrucks').value.trim();
-        const catLabel = target ? `打石・${target}` : '打石下來';
-        item = {
-          id: String(Date.now()),
-          kind: 'chip',
-          date, site, note,
-          category: catLabel,
-          loose: Number(res.loose.toFixed(2)),
-          volume: Number(res.haul.toFixed(2)),
-          detail: `${res.l}×${res.w}m（${res.area.toFixed(2)}m²）×${depthCm}cm，膨脹×${res.factor}＝鬆方${res.loose.toFixed(2)}，裝車×${res.loadFactor}` + (trucks ? ` / 約${trucks}車` : '')
-        };
-      }
-
-      wasteEntries.unshift(item);
-      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
-      renderWasteUI();
-      showToast('已加入方數明細');
-    }
-
-    function removeWasteEntry(id) {
-      wasteEntries = wasteEntries.filter(x => x.id !== id);
-      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
-      renderWasteUI();
-    }
-
-    function clearWasteEntries() {
-      if (!wasteEntries.length) return;
-      if (!confirm('確定清空所有方數明細？')) return;
-      wasteEntries = [];
-      localStorage.setItem(WASTE_KEY, JSON.stringify(wasteEntries));
-      renderWasteUI();
-    }
-
-    function buildWasteReportText() {
-      if (!wasteEntries.length) return '尚無廢棄物或打石方數紀錄。';
-      const siteFilter = document.getElementById('wasteSite').value.trim();
-      const list = siteFilter ? wasteEntries.filter(e => e.site === siteFilter) : wasteEntries;
-      const target = list.length ? list : wasteEntries;
-      const siteTitle = siteFilter && list.length ? siteFilter : '全部案場';
-      const dateTitle = document.getElementById('wasteDate').value || getTodayStr();
-      const lines = ['【拆除廢棄物／打石方數紀錄】', `案場：${siteTitle}`, `日期：${dateTitle}`, '--------------------'];
-      const byCat = {};
-      let sumLoose = 0;
-      let sumAll = 0;
-      target.forEach((e, idx) => {
-        const haul = Number(e.volume || 0);
-        const loose = Number(e.loose !== undefined ? e.loose : haul);
-        sumLoose += loose;
-        sumAll += haul;
-        byCat[e.category] = (byCat[e.category] || 0) + haul;
-        lines.push(`${idx + 1}. ${e.category}：鬆方 ${loose.toFixed(2)} / 叫車 ${haul.toFixed(2)} 方（${e.site}，${e.detail}）${e.note ? ` [${e.note}]` : ''}`);
-      });
-      lines.push('--------------------');
-      lines.push(`合計鬆方：${sumLoose.toFixed(2)} 方`);
-      lines.push(`合計叫車方數：${sumAll.toFixed(2)} 方`);
-      Object.keys(byCat).forEach(k => lines.push(`- ${k}：${byCat[k].toFixed(2)} 方`));
-      return lines.join('\n');
-    }
-
-    function renderWasteUI() {
-      const listEl = document.getElementById('wasteEntryList');
-      if (!wasteEntries.length) {
-        listEl.innerHTML = `<div style="color:var(--text-muted); font-weight:700;">尚未加入任何方數明細</div>`;
-      } else {
-        listEl.innerHTML = wasteEntries.map(e => `
-          <div class="worker-row">
-            <div>
-              <div><strong>${e.site}</strong> · ${e.category} — 鬆方 ${Number(e.loose !== undefined ? e.loose : e.volume).toFixed(2)} / <span style="color:var(--primary); font-weight:900;">叫車 ${Number(e.volume).toFixed(2)} 方</span></div>
-              <div style="font-size:0.84rem; color:var(--text-muted);">${e.date}｜${e.detail}${e.note ? `｜${e.note}` : ''}</div>
-            </div>
-            <button class="btn-danger" onclick="removeWasteEntry('${e.id}')">刪除</button>
-          </div>
-        `).join('');
-      }
-      document.getElementById('wasteReportPreview').textContent = buildWasteReportText();
-    }
-
-    function copyWasteReport() {
-      const txt = buildWasteReportText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast('已複製方數文字'));
-      }
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(`view-${tab}`).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      if (tab === 'list') renderList();
-      if (tab === 'export') renderReport();
-      if (tab === 'settings') refreshSuggestions();
-      if (tab === 'calc') { refreshSuggestions(); renderWasteUI(); }
-    }
-
-    (function setupManifest() {
-      const manifest = {
-        name: '工程點工紀錄', short_name: '工程點工', start_url: '.', display: 'standalone',
-        background_color: '#f3f4f6', theme_color: '#F59E0B',
-        icons: [{ src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#F59E0B"/><text x="96" y="122" font-size="96" text-anchor="middle">工</text></svg>'), sizes: '192x192', type: 'image/svg+xml' }]
-      };
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
-      document.head.appendChild(link);
-    })();
-
-    applyTheme();
-    document.getElementById('recDate').value = getTodayStr();
-    ['recRate', 'recOt', 'recAreaSqm', 'recAreaRate', 'recWorkerCost', 'recWorkerPaidAmt'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateSubtotalPreview);
-    });
-    ['recCompany', 'recInvoiceNo'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateFoldHints);
-    });
-    ['filterMonth', 'filterSite', 'filterWorkerPaid', 'filterClientClaimed', 'filterInvoice'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => { renderList(); renderReport(); });
-    });
-    document.getElementById('recWorkerFullPaid').addEventListener('change', () => {
-      if (document.getElementById('recWorkerFullPaid').checked) {
-        const rawCost = document.getElementById('recWorkerCost').value.trim();
-        const total = getCurrentFormSubtotal();
-        const cost = rawCost !== '' ? Math.round(Number(rawCost)) : total;
-        document.getElementById('recWorkerPaidAmt').value = cost > 0 ? cost : '';
-      } else {
-        document.getElementById('recWorkerPaidAmt').value = '';
-      }
-      updateFoldHints();
-    });
-    initGongButtons();
-    refreshSuggestions();
-    updateSubtotalPreview();
-    renderList();
-    renderReport();
-    document.getElementById('wasteDate').value = getTodayStr();
-    calcWastePreview();
-    calcChipPreview();
-    renderWasteUI();
-  </script>
-</body>
-</html>
+              <input type="text" id="recInvoiceNo" placeholder="AB-12
